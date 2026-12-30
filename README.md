@@ -2,7 +2,7 @@
 
 # Prodi: a free, open-source task manager for Mac, Windows and Linux
 
-[![Latest release](https://img.shields.io/github/v/release/AdamAlMajd/prodi)](https://github.com/AdamAlMajd/prodi/releases/latest) [![CI](https://github.com/AdamAlMajd/prodi/actions/workflows/ci.yml/badge.svg)](https://github.com/AdamAlMajd/prodi/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/github/license/AdamAlMajd/prodi)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/AdamAlMajd/prodi?label=release&color=2f7cf6)](https://github.com/AdamAlMajd/prodi/releases/latest) [![CI](https://github.com/AdamAlMajd/prodi/actions/workflows/ci.yml/badge.svg)](https://github.com/AdamAlMajd/prodi/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/github/license/AdamAlMajd/prodi)](LICENSE)
 
 Prodi is a local-first workspace that keeps your tasks, notes and focus time together. No account, and your data stays on your computer.
 

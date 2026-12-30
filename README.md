@@ -104,4 +104,4 @@ Read `CONTRIBUTING.md`. To report a security problem, read `SECURITY.md`. Please
 
 ## Licence
 
-MIT, see `LICENSE`. Fonts, pictures, sounds and libraries keep their own licences: `THIRD-PARTY-NOTICES.md`.
+MIT, see `LICENSE`. Fonts, pictures, sounds and libraries keep their own licences: see `NOTICE.md` and `THIRD-PARTY-NOTICES.md`.

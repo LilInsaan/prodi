@@ -13,6 +13,12 @@
   "denyWordHashes": [],
   "entries": [
     {
+      "rule": "high-entropy-string",
+      "path": "docs/index.html",
+      "contains": "NNRIDW9S31a0V1tFEoS4DwpC8uFE8cFLrabCz4C7fUU",
+      "reason": "Google Search Console verification tag, public by design"
+    },
+    {
       "rule": "phone-number",
       "path": "test scripts/**",
       "contains": "+971 50 111 2222",

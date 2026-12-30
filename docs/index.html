@@ -7,6 +7,10 @@
 <meta name="description" content="Prodi is a free, open-source task manager with notes, a focus timer and a light CRM. Local-first, no account needed. For Mac, Windows and Linux.">
 <meta name="author" content="Adam AlMajd">
 <meta name="color-scheme" content="light dark">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="llms.txt">
 <link rel="canonical" href="https://adamalmajd.github.io/prodi/">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -23,23 +27,142 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Prodi",
-  "description": "Free, open-source, local-first task manager with notes, a focus timer, a light CRM and an optional AI assistant.",
-  "url": "https://adamalmajd.github.io/prodi/",
-  "image": "https://adamalmajd.github.io/prodi/og.jpg",
-  "screenshot": "https://adamalmajd.github.io/prodi/home.jpg",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "macOS 13 or later (Apple silicon), Windows 10 or later (early), Linux (early)",
-  "softwareVersion": "1.0.0",
-  "inLanguage": ["en", "ar", "es", "tr"],
-  "downloadUrl": "https://github.com/AdamAlMajd/prodi/releases/latest",
-  "license": "https://github.com/AdamAlMajd/prodi/blob/main/LICENSE",
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Person", "name": "Adam AlMajd", "url": "https://www.linkedin.com/in/adamsliprofile/" },
-  "sameAs": "https://github.com/AdamAlMajd/prodi"
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Prodi",
+   "description": "Free, open-source, local-first task manager with notes, a focus timer, a light CRM and an optional AI assistant.",
+   "url": "https://adamalmajd.github.io/prodi/",
+   "image": "https://adamalmajd.github.io/prodi/og.jpg",
+   "screenshot": "https://adamalmajd.github.io/prodi/home.jpg",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "macOS 13 or later (Apple silicon), Windows 10 or later (early), Linux (early)",
+   "softwareVersion": "1.0.0",
+   "inLanguage": [
+    "en",
+    "ar",
+    "es",
+    "tr"
+   ],
+   "downloadUrl": "https://github.com/AdamAlMajd/prodi/releases/latest",
+   "license": "https://github.com/AdamAlMajd/prodi/blob/main/LICENSE",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://adamalmajd.github.io/prodi/#author"
+   },
+   "sameAs": [
+    "https://github.com/AdamAlMajd/prodi"
+   ],
+   "@id": "https://adamalmajd.github.io/prodi/#app"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://adamalmajd.github.io/prodi/#author",
+   "name": "Adam AlMajd",
+   "url": "https://www.linkedin.com/in/adamsliprofile/",
+   "sameAs": [
+    "https://www.linkedin.com/in/adamsliprofile/",
+    "https://github.com/AdamAlMajd"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://adamalmajd.github.io/prodi/#site",
+   "name": "Prodi",
+   "url": "https://adamalmajd.github.io/prodi/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://adamalmajd.github.io/prodi/#author"
+   },
+   "about": {
+    "@id": "https://adamalmajd.github.io/prodi/#app"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://adamalmajd.github.io/prodi/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Prodi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Prodi is a free, open-source task manager for Mac, Windows and Linux. It combines tasks, notes, a focus timer and a light CRM in one app that stores its data on your computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why was Prodi made?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Adam AlMajd is a ClickUp power user who got fed up with its limitations and built Prodi instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Prodi a ClickUp alternative?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For personal tasks, notes and focus time, it can be. It is a smaller, one-person project, not a full replacement for a large team. Prodi is not affiliated with ClickUp."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Prodi free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It is open source under the MIT licence. The AI assistant is optional and uses your own key, which your AI provider may charge for."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Prodi work offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Tasks, notes, the timer and the CRM work without internet. Team sharing needs your server. The AI assistant needs a connection to your AI provider."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Prodi run on Intel Macs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The Mac version needs Apple silicon (M1 or newer)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a team use Prodi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, through a server you host yourself. It is optional. The setup guide explains how."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where does Prodi store my data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On your own computer, with a dated backup every day. Nothing is uploaded unless you connect a team server, the AI assistant or another service."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which languages does Prodi support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "English, Arabic (right to left), Spanish and Turkish."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 </head>
@@ -55,7 +178,7 @@
 </header>
 <main class="wrap">
 <div class="hero">
-<p class="kicker">Free and open source</p>
+<p class="kicker">Prodi · free, open-source task manager</p>
 <h1>Tasks, notes and focus in one app</h1>
 <p class="lead">Prodi is a task manager for Mac, Windows and Linux that keeps your lists, notes and focus time together. No account, and your data stays on your computer.</p>
 <div class="buttons">
@@ -66,7 +189,7 @@
 <p class="note">Version 1.0.0 · Mac with Apple silicon, macOS 13 or newer · <a href="#install">Your system warns the first time: here is how to open it</a></p>
 <picture>
 <source srcset="home-dark.jpg" media="(prefers-color-scheme: dark)">
-<img class="shot" src="home.jpg" width="1920" height="1200" alt="Prodi home screen showing today's tasks with priorities and due times, next to a daily agenda">
+<img class="shot" fetchpriority="high" src="home.jpg" width="1920" height="1200" alt="Prodi home screen showing today's tasks with priorities and due times, next to a daily agenda">
 </picture>
 </div>
 
@@ -121,6 +244,8 @@
 <details><summary>Does Prodi work offline?</summary><p>Yes. Tasks, notes, the timer and the CRM work without internet. Team sharing needs your server. The AI assistant needs a connection to your AI provider.</p></details>
 <details><summary>Does Prodi run on Intel Macs?</summary><p>No. The Mac version needs Apple silicon (M1 or newer).</p></details>
 <details><summary>Can a team use Prodi?</summary><p>Yes, through a server you host yourself. It is optional. The <a href="https://github.com/AdamAlMajd/prodi/blob/main/multiuser/deploy/DEPLOY.md">setup guide</a> explains how.</p></details>
+<details><summary>Where does Prodi store my data?</summary><p>On your own computer, with a dated backup every day. Nothing is uploaded unless you connect a team server, the AI assistant or another service.</p></details>
+<details><summary>Which languages does Prodi support?</summary><p>English, Arabic (right to left), Spanish and Turkish.</p></details>
 </section>
 </main>
 <footer>

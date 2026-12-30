@@ -22,3 +22,5 @@
 - [Latest release](https://github.com/AdamAlMajd/prodi/releases/latest)
 - [Team server setup](https://github.com/AdamAlMajd/prodi/blob/main/multiuser/deploy/DEPLOY.md)
 - [Author](https://www.linkedin.com/in/adamsliprofile/)
+- [Questions and answers](https://adamalmajd.github.io/prodi/#faq)
+- [Clipshelf](https://adamalmajd.github.io/clipshelf/): a free, open-source clipboard manager by the same author

@@ -1,0 +1,8 @@
+/* Scratchbook formatting bar: the editor box no longer clips the bar's border (it sits a few pixels outside the box). The text still scrolls inside .rich-body. */
+.sb2-sheet .scratch-sheet .rich-editor.rich-editor {overflow: visible}
+.sb2-sheet .scratch-sheet .rich-top.rich-top {position: relative; z-index: 2}
+/* More menu: wide enough for four tiles a row (no cut labels), never taller than the window; the three bottom buttons stay put while the rest scrolls. */
+.format-more.format-more {width: min(580px, 90vw); max-height: calc(100vh - 260px); min-height: 0; overflow-y: auto; overflow-x: hidden; gap: 2px}
+.format-more.format-more .format-tiles {grid-template-columns: repeat(4, minmax(0, 1fr))}
+.format-more.format-more .format-tile-label {overflow: visible; text-overflow: clip}
+.format-more.format-more .format-footer {position: sticky; bottom: 0; z-index: 1; margin-top: 6px; background: var(--ui-surface, #fff)}

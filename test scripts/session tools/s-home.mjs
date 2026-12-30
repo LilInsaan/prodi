@@ -1,0 +1,12 @@
+import { ev, shot, close, sleep, send } from './drive.mjs';
+await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+console.log(await ev(`JSON.stringify([...document.querySelectorAll('.rail-item')].map(e=>e.getAttribute('aria-label')))`));
+await ev(`[...document.querySelectorAll('.rail-item')].find(e=>/^Home/.test(e.getAttribute('aria-label')||''))?.click()`); await sleep(1500);
+await ev(`[...document.querySelectorAll('button')].find(b=>/^(Keep it|Turn off)$/.test(b.textContent.trim()))?.click()`);
+console.log(await ev(`document.querySelectorAll('.hm-row .sc-chip').length`));
+await shot('/private/tmp/claude-501/home-1.png');
+console.log('wrap', await ev(`(()=>{const b=document.querySelector('.hm-wrap'); if(!b) return 'no button'; b.scrollIntoView(); b.click(); return 'clicked'})()`));
+await sleep(3500);
+await shot('/private/tmp/claude-501/wrap-1.png');
+console.log(await ev(`[...document.querySelectorAll('.wrap-stat-cell')].map(e=>e.textContent).join(' | ')`));
+close();

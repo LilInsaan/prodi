@@ -1,0 +1,17 @@
+# Automatic certificates from Let's Encrypt for the name in PUBLIC_HOST (the DNS name must already point at this machine,
+# and ports 80 and 443 must be reachable from the internet).
+{
+	email {$ACME_EMAIL}
+}
+
+{$PUBLIC_HOST} {
+	encode zstd gzip
+	# Attachment uploads can be large; the server enforces its own limit (MAX_BLOB_MB).
+	request_body {
+		max_size 200MB
+	}
+	reverse_proxy prodi:8080 {
+		# WebSocket sync passes through unchanged. Caddy adds X-Forwarded-For with the real client address.
+		flush_interval -1
+	}
+}

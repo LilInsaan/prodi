@@ -1,0 +1,50 @@
+/* Scratchbook tab bar (mod-tabs.js). A coloured page tab is a soft tint with its name in the colour, so it never reads as a group label
+   (a solid chip with white text). The open tab keeps its white face and takes a thin outline in its colour. */
+.sb2-tab.tinted {background: color-mix(in oklch, var(--tc) 11%, transparent); color: color-mix(in oklch, var(--tc) 88%, #000)}
+.sb2-tab.tinted:hover {background: color-mix(in oklch, var(--tc) 17%, transparent)}
+.sb2-tab.tinted.on {background: var(--ui-surface); color: color-mix(in oklch, var(--tc) 88%, #000); box-shadow: 0 0 0 1px color-mix(in oklch, var(--tc) 55%, transparent), 0 2px 6px -3px rgba(0, 0, 0, 0.12)}
+.sb2-tab.tinted .sb2-close {background: color-mix(in oklch, var(--tc) 17%, var(--ui-surface)); box-shadow: -10px 0 8px -4px color-mix(in oklch, var(--tc) 17%, var(--ui-surface)); color: inherit}
+.sb2-tab.tinted.on .sb2-close {background: var(--ui-surface); box-shadow: -10px 0 8px -4px var(--ui-surface)}
+.sb2-tab.tinted.pinned .sb2-pin-letter {background: color-mix(in oklch, var(--tc) 18%, transparent); color: inherit}
+.sb2-tab.tinted.on.pinned .sb2-pin-letter {background: var(--tc); color: #fff}
+html[dir="rtl"] .sb2-tab.tinted .sb2-close {box-shadow: 10px 0 8px -4px color-mix(in oklch, var(--tc) 17%, var(--ui-surface))}
+html[dir="rtl"] .sb2-tab.tinted.on .sb2-close {box-shadow: 10px 0 8px -4px var(--ui-surface)}
+
+/* A group's label: press and move to drag the group, click for its menu. */
+.sb2-group .sb2-group-chip {cursor: pointer; touch-action: none; height: 24px; padding: 0 10px; font-weight: 700; letter-spacing: 0.005em}
+.sb2-group .sb2-group-chip[aria-expanded="true"] {box-shadow: 0 0 0 2px var(--ui-surface, #fff), 0 0 0 3.5px var(--gc)}
+.sb2-group .sb2-group-chip:focus-visible {outline: 2px solid var(--gc); outline-offset: 2px}
+
+/* Menus: a row of colours (with No colour first in a tab's menu) and the group's name. */
+.sb2-menu.sb2-menu {width: 260px; max-height: var(--pmax, 560px)}
+.sb2-menu .sb2-menu-colors.sb2-menu-colors {display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px 4px}
+.sb2-menu .sb2-swatch {width: 18px; height: 18px; flex: none}
+.sb2-menu .sb2-swatch:hover {transform: scale(1.12)}
+.sb2-menu .sb2-swatch:focus-visible {outline: 2px solid var(--ink); outline-offset: 2px}
+.sb2-menu .sb2-swatch.sb2-swatch-none {background: var(--ui-surface, #fff); box-shadow: inset 0 0 0 1.5px var(--ui-line-strong, #c9ced6); position: relative; overflow: hidden}
+.sb2-menu .sb2-swatch.sb2-swatch-none::after {content: ""; position: absolute; left: 50%; top: 2px; bottom: 2px; width: 1.5px; margin-left: -0.75px; background: var(--danger, #c4342d); transform: rotate(45deg); border-radius: 1px}
+.sb2-menu .sb2-swatch.sb2-swatch-none.on {box-shadow: inset 0 0 0 1.5px var(--ui-line-strong, #c9ced6), 0 0 0 2px var(--ui-surface), 0 0 0 4px var(--ink)}
+.sb2-menu-field-row {padding: 4px 6px 4px}
+.sb2-menu-field {all: unset; box-sizing: border-box; width: 100%; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--ui-line-strong, #d5d9e0); background: var(--ui-surface, #fff); font-size: 13.5px; font-weight: 600; color: var(--ink)}
+.sb2-menu-field:focus {border-color: var(--accent, #2f6be0); box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent, #2f6be0) 18%, transparent)}
+.sb2-menu-field::placeholder {color: var(--muted); font-weight: 510}
+
+/* All pages: Recently deleted is the popover's last row, with how many pages it holds; it opens the list in the same popover. */
+.sb2-finder .sb2-finder-trash {all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; margin-top: 2px; border-top: 1px solid var(--ui-line, #e3e6eb); border-radius: 0 0 8px 8px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer}
+.sb2-finder .sb2-finder-trash:hover {background: var(--ui-hover)}
+.sb2-finder .sb2-finder-trash svg {color: var(--secondary); flex: none}
+.sb2-finder .sb2-finder-trash span {flex: 1}
+.sb2-finder .sb2-finder-trash small {font-size: 12px; font-weight: 650; color: var(--secondary); min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: var(--fill-soft); display: inline-grid; place-items: center}
+.sb2-finder.sb2-finder-trash-view {padding: 6px}
+.sb2-finder.sb2-finder-trash-view .sb2-trash {width: auto; padding: 0; min-height: 0; flex: 1}
+.sb2-trash-head .sb2-trash-back {all: unset; flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin: -4px 0 -4px -4px; border-radius: 7px; color: var(--secondary); cursor: pointer; align-self: center}
+.sb2-trash-head .sb2-trash-back:hover {background: var(--ui-hover); color: var(--ink)}
+html[dir="rtl"] .sb2-trash-head .sb2-trash-back {margin: -4px -4px -4px 0}
+.sb2-trash .sb2-trash-head {justify-content: flex-start; align-items: center}
+.sb2-trash .sb2-trash-head small {margin-inline-start: auto}
+
+/* The Scratchbook's sparkle in the text toolbar: one button with a small menu. It shows it is on while Spark is open beside the page. */
+.sb2-spark-tool .tool-button {color: var(--accent)}
+.sb2-spark-tool.on .tool-button {background: color-mix(in oklch, var(--accent) 12%, transparent)}
+.sb2-sel-spark {position: fixed; z-index: 60; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--ui-line); border-radius: 8px; background: var(--ui-surface); color: var(--accent); box-shadow: var(--shadow-pop); cursor: pointer}
+.sb2-sel-spark:hover {background: color-mix(in oklch, var(--accent) 12%, var(--ui-surface))}

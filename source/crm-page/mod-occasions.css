@@ -1,0 +1,4 @@
+/* The countdown under the greeting (mod-occasions.js). It is shown all year, with or without Christmas mode, so it has its own colours
+   for both themes instead of borrowing the Christmas ones. */
+.hm-occasion.hm-occasion {margin: 4px 0 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #1f6b4d}
+.theme-dark .hm-occasion.hm-occasion, .xm-dark .hm-occasion.hm-occasion {color: #62dca0}

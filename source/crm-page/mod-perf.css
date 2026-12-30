@@ -1,0 +1,35 @@
+/* Performance: nothing decorative on Rewards runs forever. The earlier "animation: none" rules for these never won (a lower
+   specificity), so the blurred sky blobs, the gold shine, the pulsing buttons and the floating packs ran for as long as the
+   page was open, which kept the GPU at a third of a core. Class names are repeated to out-rank the old rules. */
+
+/* The sky: three soft glows. They are already radial gradients, so the 70px blur only cost GPU. Static now. */
+.rw32-sky.rw32-sky i.a1.a1, .rw32-sky.rw32-sky i.a2.a2, .rw32-sky.rw32-sky i.a3.a3 { animation: none; filter: none; opacity: 0.6 }
+
+/* The balance shine and the gold button pulse play a few times when the page opens, then rest. */
+.rw32.rw32 .rp9-balance.rp9-balance b { animation: rw32-shine 4s linear 2 }
+.rw32-btn.gold.gold:not(:disabled) { animation: rw32-pulse 2.2s ease-in-out 3 }
+.cs32-streak.hot.hot { animation: rw32-pulse 1.6s ease-in-out 4 }
+
+/* Pack shop: shine and float only under the pointer. */
+.rw32-pack-art.rw32-pack-art { animation: none }
+.rw32-pack-card:hover .rw32-pack-art.rw32-pack-art { animation: rw32-float 4s ease-in-out infinite }
+.rw32-wrapper-foil.rw32-wrapper-foil { animation: none }
+.rw32-pack-card:hover .rw32-wrapper-foil.rw32-wrapper-foil { animation: rw32-shine 3.2s linear infinite }
+.rw32-pk .rw32-wrapper-foil.rw32-wrapper-foil { animation: rw32-shine 3.2s linear 4 }
+.rw32-card.r-legendary.r-legendary .rw32-card-glow.rw32-card-glow { animation: rw32-glow 2.6s ease-in-out 3 }
+
+/* Pack opening: the rays turn once, the pack floats a few times and the hint pulses a few times, then everything rests. */
+.rw32-pk .rw32-pk-rays.rw32-pk-rays { animation-iteration-count: 1 }
+.rw32-pk .rw32-pk-pack.rw32-pk-pack:not(.facedown) { animation-iteration-count: 4 }
+.rw32-pk .rw32-pk-pack.facedown.facedown { animation-iteration-count: 4 }
+.rw32-pk.charge .rw32-pk-pack.rw32-pk-pack, .rw32-pk.burst .rw32-pk-pack.rw32-pk-pack { animation-iteration-count: 1 }
+.rw32-pk .rw32-pk-hint.rw32-pk-hint { animation-iteration-count: 6 }
+
+/* The Wheel: the drop shadow was a filter on the box that holds the turning wheel, so it was recomputed on every frame of the
+   spin (a third of a core of GPU). A static round shadow behind the wheel looks the same and costs nothing. */
+.gm32-wheel-box.gm32-wheel-box { filter: none; isolation: isolate }
+.gm32-wheel-box.gm32-wheel-box::before { content: ""; position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px; border-radius: 50%; z-index: -1; box-shadow: 0 24px 40px -4px rgba(60, 40, 120, 0.35) }
+
+/* Glass blur behind the game tiles and the album was recomputed every time the sky behind it changed. The tiles are nearly
+   solid already (the old rule meant no blur; a later rule overrode it). */
+.gm32-tile.gm32-tile.gm32-tile, .rw32-album.rw32-album.rw32-album { backdrop-filter: none; -webkit-backdrop-filter: none }

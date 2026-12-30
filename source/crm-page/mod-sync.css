@@ -1,0 +1,44 @@
+/* Multi-user sync (mod-sync.js): Team page, assignees, mentions, Inbox. */
+.sync-avatar {flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent, #fff); font-size: 10px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 1.5px var(--ui-surface)}
+.sync-input.sync-input {height: 32px; font-weight: 500}
+.sync-page .sx-row .sx-control .crm-inline {display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap}
+.sync-role {font-size: 13px; font-weight: 600; color: var(--secondary)}
+.sync-status {display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--secondary); white-space: nowrap}
+.sync-status i {width: 8px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 30%, transparent)}
+.sync-status.on i {background: #0B7A54}
+.sync-status.busy i {background: #3D9BE0}
+.sync-access {display: flex; flex-direction: column; gap: 2px; padding: 0 16px 12px 52px}
+.sync-access-row {display: flex; align-items: center; gap: 10px; min-height: 36px}
+.sync-access-name {flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.sync-access-row small {font-size: 12px; font-weight: 500; color: var(--secondary)}
+
+/* Assignees in the task panel */
+.sync-assignees {gap: 8px}
+.sync-faces {display: inline-flex; align-items: center}
+.sync-faces .sync-avatar + .sync-avatar {margin-inline-start: -6px}
+.sync-pop.sync-pop {width: 260px; padding: 6px}
+.sync-pop .pp7-item .sync-avatar {width: 22px; height: 22px; font-size: 11px; box-shadow: none}
+.sync-pop-empty {margin: 0; padding: 14px 12px; font-size: 13px; font-weight: 500; color: var(--secondary)}
+
+/* Mentions */
+.sync-mention {display: inline; padding: 0 3px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--ink); font-weight: 600; white-space: nowrap}
+.sync-pick {position: fixed; z-index: 2147483000; width: 260px; padding: 6px; box-sizing: border-box; background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: 12px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 1px}
+.sync-pick-item {all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 8px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--ink)}
+.sync-pick-item.on, .sync-pick-item:hover {background: var(--ui-hover)}
+.sync-pick-name {font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.sync-pick-item small {flex: 1; min-width: 0; text-align: end; font-size: 12px; font-weight: 500; color: var(--secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.sync-pick .sync-avatar {box-shadow: none}
+
+/* Inbox */
+.sync-inbox-catch.sync-inbox-catch {z-index: 2147482999}
+.sync-inbox.sync-inbox {z-index: 2147483000; width: 340px; padding: 6px; display: flex; flex-direction: column; gap: 2px}
+.sync-inbox-head {display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 8px}
+.sync-inbox-head h3 {margin: 0; font-size: 14px; font-weight: 700; color: var(--ink)}
+.sync-inbox-group {all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 10px; cursor: pointer}
+.sync-inbox-group:hover {background: var(--ui-hover)}
+.sync-inbox-title {font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.sync-inbox-group.unread .sync-inbox-title::before {content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-end: 7px; border-radius: 999px; background: var(--accent); vertical-align: 1px}
+.sync-inbox-line {display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--secondary)}
+.sync-inbox-line > span:not(.sync-avatar) {flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.sync-inbox-line small {font-size: 11.5px; color: var(--secondary); white-space: nowrap}
+.sync-inbox-line .sync-avatar {box-shadow: none; font-size: 9px}

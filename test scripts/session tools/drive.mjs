@@ -1,0 +1,12 @@
+const list = await (await fetch('http://127.0.0.1:'+(process.env.PORT||9333)+'/json')).json();
+const pg = list.find((p) => p.url.includes('index.html') && !p.url.includes('surface='));
+const ws = new WebSocket(pg.webSocketDebuggerUrl);
+let id = 0; const wait = {};
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (wait[d.id]) { wait[d.id](d); delete wait[d.id]; } };
+await new Promise((r) => (ws.onopen = r));
+const call = (method, params = {}) => new Promise((r) => { const i = ++id; wait[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+export const ev = async (expression) => { const r = await call('Runtime.evaluate', { returnByValue: true, awaitPromise: true, expression }); if (r.result?.exceptionDetails) return 'ERR ' + (r.result.exceptionDetails.exception?.description || JSON.stringify(r.result.exceptionDetails)); return r.result?.result?.value; };
+export const shot = async (file) => { const r = await call('Page.captureScreenshot', { format: 'png' }); (await import('node:fs')).writeFileSync(file, Buffer.from(r.result.data, 'base64')); };
+export const send = call;
+export const close = () => ws.close();
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

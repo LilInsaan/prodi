@@ -1,0 +1,9 @@
+{
+  "name": "prodi",
+  "productName": "Prodi",
+  "version": "1.0.0",
+  "description": "Tasks, lists and a focus timer in one app.",
+  "author": "Adam AlMajd",
+  "license": "MIT",
+  "main": "start.js"
+}

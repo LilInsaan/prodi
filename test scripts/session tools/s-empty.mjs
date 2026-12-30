@@ -1,0 +1,17 @@
+import { ev, shot, close, sleep, send } from './drive.mjs';
+await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+await ev(`(async()=>{const d=await window.prodiBridge.load(); d.tasks.push({id:'e1',title:'Plain task',notes:'',notesHtml:'',listId:null,tags:[],priority:'none',date:new Date().toISOString().slice(0,10),time:null,deadline:null,deadlineTime:null,checklist:[],repeat:null,done:false,doneAt:null,createdAt:new Date().toISOString(),order:1}); await window.prodiBridge.save(d); location.reload()})()`);
+await sleep(4000);
+await ev(`[...document.querySelectorAll('.rail-item')].find(e=>/Statistics/.test(e.getAttribute('aria-label')))?.click()`); await sleep(1500);
+await ev(`[...document.querySelectorAll('button')].find(b=>/^(Keep it|Turn off)$/.test(b.textContent.trim()))?.click()`);
+console.log('stats: crm section present?', await ev(`!!document.querySelector('.sc-section')`), 'customize gallery shows crm?');
+await ev(`[...document.querySelectorAll('button')].find(b=>/^Customize$/.test(b.textContent.trim()))?.click()`); await sleep(400);
+await ev(`[...document.querySelectorAll('button')].find(b=>/Add a card/.test(b.textContent))?.click()`); await sleep(400);
+console.log(await ev(`[...document.querySelectorAll('.sb-gallery-item b')].map(e=>e.textContent).join(' | ')`));
+await shot('/private/tmp/claude-501/empty-1.png');
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'}); await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape'});
+await ev(`[...document.querySelectorAll('.view-link')].find(e=>/^Today/.test(e.textContent.trim()))?.click()`); await sleep(900);
+await ev(`document.querySelector('.task-row, .task')?.click()`); await sleep(900);
+console.log('task panel open', await ev(`!!document.querySelector('.tv-frame')`), 'crm row hidden:', await ev(`!document.querySelector('.tp7-row[data-row=crm]')`));
+console.log('rows', await ev(`JSON.stringify([...document.querySelectorAll('.tp7-row')].map(e=>e.getAttribute('data-row')))`));
+close();

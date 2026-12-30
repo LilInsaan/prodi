@@ -1,0 +1,44 @@
+// Full smoke test: every Settings page, every Spark page, Home views, search, Rewards tabs, a round of every game, a pack.
+const list = await (await fetch('http://127.0.0.1:'+(process.env.PORT||9333)+'/json')).json();
+const pg = list.find((p) => p.url.includes('index.html') && !p.url.includes('surface='));
+const ws = new WebSocket(pg.webSocketDebuggerUrl);
+let id = 0; const wait = {}; const errs = [];
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.method === 'Runtime.exceptionThrown') errs.push((d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text).slice(0, 200)); if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errs.push('console.error ' + JSON.stringify(d.params.args.map((a) => a.value || a.description)).slice(0, 200)); if (wait[d.id]) { wait[d.id](d); delete wait[d.id]; } };
+await new Promise((r) => (ws.onopen = r));
+const call = (method, params = {}) => new Promise((r) => { const i = ++id; wait[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+await call('Runtime.enable');
+const ev = async (e) => (await call('Runtime.evaluate', { returnByValue: true, awaitPromise: true, expression: '(async()=>{' + e + '})()' })).result?.result?.value;
+const w = (ms) => new Promise((r) => setTimeout(r, ms));
+const log = [];
+const step = async (name, code, ms = 500) => { const v = await ev(code); await w(ms); log.push(name + ': ' + JSON.stringify(v)); };
+await step('boot skeleton gone', "return !document.querySelector('.boot-skeleton')");
+await step('home', "document.querySelector('.s31-rail-mark').click(); return document.querySelector('.hm-greet')?.textContent");
+for (const v of ['List', 'Board', 'Calendar']) await step('home ' + v, `const b=[...document.querySelectorAll('[role=tab],button')].find(e=>e.textContent.trim()==='${v}'); b&&b.click(); return !!b`, 700);
+await step('create menu', "document.querySelector('.s31-create')?.click(); return !!document.querySelector('[class*=s31-cm]')");
+await step('esc closes', "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); return !document.querySelector('[class*=s31-cm]')");
+await step('settings', "document.querySelector('nav.rail [aria-label=Settings]').click(); return 1", 900);
+const n = await ev("return document.querySelectorAll('.sx-nav .sx-item').length");
+for (let i = 0; i < n; i++) await step('settings page ' + i, `const b=[...document.querySelectorAll('.sx-nav .sx-item')][${i}]; b.click(); return b.textContent`, 350);
+await step('close settings', "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); return !document.querySelector('.settings-window')");
+await step('spark', "[...document.querySelectorAll('nav.rail button')].find(b=>/Spark/.test(b.getAttribute('aria-label')||''))?.click(); return 1", 900);
+for (const v of ['Connections', 'Safety', 'Spark settings', 'Agents', 'Insights']) await step('spark ' + v, `const b=[...document.querySelectorAll('.s31-hub-item')].find(e=>e.textContent.trim()==='${v}'); b&&b.click(); return !!b`, 600);
+await step('rewards', "document.querySelector('.rc31').click(); return 1", 1000);
+for (let i = 0; i < 7; i++) await step('rewards tab ' + i, `const t=[...document.querySelectorAll('.rp9-tab')][${i}]; t.click(); return t.textContent`, 500);
+await step('games tab', "[...document.querySelectorAll('.rp9-tab')][2].click(); return 1", 500);
+for (const g of ['wheel', 'scratch', 'cards', 'dice', 'plinko', 'mines', 'crash', 'limbo', 'hilo', 'towers', 'keno', 'slots']) {
+  const orig = ['plinko', 'mines', 'crash', 'limbo', 'hilo', 'towers', 'keno', 'slots'].includes(g);
+  await step('open ' + g, `document.querySelector('.gm32-tile.${orig ? 'orig.' : ''}${g}').click(); return !!document.querySelector('.gm32-modal')`, 700);
+  await step('play ' + g, `const b=document.querySelector('.gm32-stage .gm32-btn.primary'); if(!b) return 'no button'; if(b.disabled) return 'disabled'; if(${g === 'keno'}) {document.querySelector('.cs32-keno button')?.click(); } b.click(); return b.textContent.slice(0,14)`, g === 'wheel' ? 5600 : g === 'crash' ? 1500 : 2200);
+  if (g === 'crash') await step('cash out', "const b=document.querySelector('.gm32-stage .gm32-btn.primary'); b.click(); return b.textContent.slice(0,16)", 600);
+  await step('result ' + g, "return (document.querySelector('.gm32-result')?.textContent||'').slice(0,50)", 100);
+  await step('esc closes ' + g, "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); return !document.querySelector('.gm32-modal')", 500);
+}
+await step('packs tab', "[...document.querySelectorAll('.rp9-tab')][3].click(); return 1", 600);
+await step('open a pack', "document.querySelector('.rw32-pack-card .rw32-btn').click(); return !!document.querySelector('.rw32-open-pack')", 700);
+await step('rip it', "document.querySelector('.rw32-open-pack').click(); return 1", 6500);
+await step('cards turned', "return document.querySelectorAll('.rw32-open-card.flip').length");
+await step('esc closes pack', "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); return !document.querySelector('.rw32-open')", 400);
+await step('scratchbook', "document.querySelector('.s31-rail-mark').click(); return 1", 600);
+console.log(log.join('\n'));
+console.log('ERRORS', errs.length, JSON.stringify([...new Set(errs)].slice(0, 6), null, 1));
+ws.close();

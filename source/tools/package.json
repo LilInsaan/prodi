@@ -1,0 +1,1 @@
+{ "name": "prodi-tools", "private": true, "dependencies": { "@electron/asar": "^3.2.0" } }

@@ -1,0 +1,95 @@
+/* 1.2 layout worker. Fluid page widths and window states. --lay-grow is 1 on a laptop and grows (to 1.7) as the page gets wider;
+   mod-layout.js sets it. A cap written as calc(1240px * var(--lay-grow, 1)) is exactly 1240px on a laptop. */
+
+/* Full screen: the window buttons are hidden by macOS, so their room in the title bar goes. */
+body[data-lay-full="1"] .prodi-titlebar .tb-lights {flex-basis: 12px}
+
+/* ------------------------------------------------------------------ fluid page widths
+   Every fixed pixel cap on a page's content column becomes the same number times --lay-grow. On a laptop the numbers are exactly
+   what they were. Text pages use a gentler growth (reading measure). */
+
+/* Home: header, tabs, grid and the get started card are one block. It stretches with the window (the list and the agenda
+   column both grow) and only an enormous window stops it; then the block is centred, never left with dead space on the right. */
+.hm-head.hm-head, .hm-tabs.hm-tabs, .hm-grid.hm-grid, .gs32.gs32, .gs33.gs33 {max-width: calc(1240px * var(--lay-grow, 1) * 1.45);margin-inline: auto}
+.hm-head.hm-head {width: 100%}
+.hm-grid.hm-grid {grid-template-columns: minmax(0, 1fr) calc(300px * (0.5 + 0.5 * var(--lay-grow, 1)))}
+/* The list in views other than Home (Today, a list, Upcoming ...) */
+/* Other task lists keep their 880 on a laptop (--lay-grow is 1) and then stretch quickly as the window grows. */
+.task-sections.task-sections, .add-bar.add-bar, .stat-row.stat-row {max-width: calc(880px + (var(--lay-grow, 1) - 1) * 8000px)}
+/* Board columns stretch with the window (they stopped at 340 points each and left the right side empty). */
+.board-column.board-column {max-width: calc(340px * var(--lay-grow, 1) * 1.6)}
+
+/* Task page (open task) */
+.tp7-inner {max-width: calc(960px * var(--lay-grow, 1))}
+.tv-frame[data-layout=full] .tp7-inner {max-width: calc(1040px * var(--lay-grow, 1))}
+.tv-main .detail-scroll {max-width: calc(860px * (0.4 + 0.6 * var(--lay-grow, 1)))}
+
+/* Scratchbook */
+.sk2-page {max-width: calc(1080px * var(--lay-grow, 1))}
+.sb-grid, .sc-section.sc-section {max-width: calc(1040px * var(--lay-grow, 1))}
+.rich-editor.page .rich-content {max-width: calc(880px * (0.4 + 0.6 * var(--lay-grow, 1)))}
+
+/* Statistics, Rewards, Leaderboard */
+.rp9 > * {max-width: calc(1120px * var(--lay-grow, 1))}
+.lb {max-width: calc(760px * var(--lay-grow, 1));margin-inline: auto}
+.us9 {max-width: calc(880px * var(--lay-grow, 1))}
+
+/* Agents and Automations */
+.ag6-wrap {max-width: calc(920px * var(--lay-grow, 1))}
+.ag6 .ag6-wrap {max-width: calc(1080px * var(--lay-grow, 1));margin-inline: auto}
+.agents-page > * {max-width: calc(1080px * var(--lay-grow, 1))}
+.ag-wrap.ag-wrap {max-width: calc(980px * var(--lay-grow, 1))}
+.au31-col {max-width: calc(1040px * var(--lay-grow, 1));margin-inline: auto}
+
+/* CRM: overview, lists, record page */
+.crm-wrap {max-width: calc(1180px * var(--lay-grow, 1))}
+.crm-overview.crm-overview {width: 100%;max-width: calc(1180px * var(--lay-grow, 1));margin-inline: auto}
+.crm-forecast {max-width: calc(880px * var(--lay-grow, 1))}
+.crm-record-wrap {max-width: calc(1280px * var(--lay-grow, 1))}
+.crm-record-wrap.crm-pf {max-width: calc(1080px * var(--lay-grow, 1))}
+.crm-setup {max-width: calc(760px * (0.4 + 0.6 * var(--lay-grow, 1)))}
+
+/* Settings */
+.settings-window .settings-body > * {max-width: calc(1280px * var(--lay-grow, 1))}
+.sx-win.sx-win .sx-col {max-width: calc(1240px * var(--lay-grow, 1));margin-inline: auto}
+.sx-col {max-width: calc(720px * (0.4 + 0.6 * var(--lay-grow, 1)))}
+
+/* Spark page */
+.sp7-compose.sp7-compose, .sp7-thread {max-width: calc(760px * (0.4 + 0.6 * var(--lay-grow, 1)))}
+
+/* Statistics: the card grid sizes to its content on a laptop (kept). On a big window it takes the width, up to the cap. */
+@media (min-width: 1600px) {
+  .sb-grid.sb-grid {width: 100%}
+}
+
+/* Settings: the column stops at a readable width on big windows (a laptop is narrower than the cap, so nothing changes there). */
+.settings-window.sx-win.sx-win .sx-col {max-width: calc(760px * (0.4 + 0.6 * var(--lay-grow, 1)));margin-inline: auto}
+
+/* The title and the view tabs (List, Board, Calendar) take the header's width, so the tab rule runs as far as the list below it. */
+.sheet-header .sheet-heading {flex: 1 1 0%;min-width: 200px}
+.sheet-header .sheet-heading .vt-tabs {width: 100%}
+.sheet-header > .toolbar {flex: 0 1 auto;margin-inline-start: auto}
+
+/* CRM deal board: the columns share the width instead of staying 240 points each. */
+.crm-board > .crm-column.crm-column {flex: 1 0 240px;max-width: calc(300px * var(--lay-grow, 1) * 1.6)}
+
+/* The sidebar toggle sits in the sidebar, after the name; the title bar no longer carries one. */
+.layout > nav.sidebar > .brand .sidebar-collapse {display: grid; margin-inline-start: auto; order: 9}
+.prodi-titlebar .s31-side {display: none}
+/* Collapsed: the toggle is the first thing on the rail. */
+nav.rail .rail-toggle {display: grid}
+/* The slide. Padding, border and the minimum width shrink with the width, so it ends at nothing and never jumps at either end. */
+.layout > nav.sidebar {transition: width 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), flex-basis 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), min-width 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), border-width 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease; overflow: hidden}
+body.side-shut .layout > nav.sidebar.sidebar {width: 0; flex-basis: 0; min-width: 0; padding-left: 0; padding-right: 0; border-left-width: 0; border-right-width: 0; opacity: 0; pointer-events: none}
+body.side-shut .layout > .panel-resizer, body.side-moving .layout > .panel-resizer {display: none}
+/* Dragging its edge follows the pointer at once. */
+body.resizing .layout > nav.sidebar {transition: none}
+@media (prefers-reduced-motion: reduce) {.layout > nav.sidebar {transition: none}}
+.layout > nav.sidebar > .brand .sidebar-collapse.sidebar-collapse.sidebar-collapse {display: grid; margin-inline-start: auto; order: 9}
+.layout > nav.sidebar > .brand.brand.brand {display: flex; align-items: center}
+/* "Prodi" lines up with the icons below it; the toggle lines up with the task counts. */
+.layout > nav.sidebar > .brand .brand-name.brand-name.brand-name {margin-inline-start: -7px}
+.layout > nav.sidebar > .brand .sidebar-collapse.sidebar-collapse.sidebar-collapse {margin-inline-end: -8px}
+
+/* Home's agenda ended 12 px below the window when the holiday line is shown above it. */
+body.s31-shell .hm-agenda { max-height: calc(100vh - 248px) }

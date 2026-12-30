@@ -1,0 +1,20 @@
+/* The model picker in a Spark box (prodiModelPicker9, added by a hook): the text on its own line, the picker at the left of the row
+   below it and the send button at the right, as on the Spark page. */
+.ta7-compose.ta7-compose {flex-wrap: wrap; align-items: center}
+.ta7-compose.ta7-compose > textarea {flex: 1 1 100%}
+.ta7-compose.ta7-compose > .mp9 {margin-inline-end: auto}
+
+.s31-rem-donehead {all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 4px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--ui-muted, #6b7280); border-radius: 8px}
+.s31-rem-donehead:hover {background: var(--ui-hover, rgb(0 0 0 / 0.05))}
+.s31-rem-donehead:focus-visible {outline: 2px solid var(--accent, #1f6b52)}
+.s31-rem-chev {display: inline-block; transition: transform 0.15s; font-size: 14px; line-height: 1}
+.s31-rem-chev.open {transform: rotate(90deg)}
+.s31-rem-count {margin-inline-start: auto; font-weight: 500}
+.s31-rem-donelist {max-height: 240px; overflow-y: auto; margin-top: 2px; padding-inline-end: 2px}
+.s31-rem-month h4 {margin: 8px 4px 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--ui-muted, #6b7280)}
+.s31-rem-done .s31-rem-text {text-decoration: line-through; opacity: 0.6}
+.s31-rem-check.on {background: var(--accent, #1f6b52); border-color: var(--accent, #1f6b52); box-shadow: inset 0 0 0 3px var(--ui-surface, #fff)}
+.s31-rem-del {all: unset; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; cursor: pointer; color: var(--ui-muted, #6b7280)}
+.s31-rem-del:hover {background: var(--ui-hover, rgb(0 0 0 / 0.06)); color: #d33}
+.s31-rem-clear {all: unset; display: block; margin: 8px 4px 2px; font-size: 12px; cursor: pointer; color: var(--ui-muted, #6b7280)}
+.s31-rem-clear:hover {color: #d33}

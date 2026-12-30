@@ -1,0 +1,4 @@
+/* Due dates are red only when they have passed (the class is set by rL in the app). */
+.tp7-field.tp7-dates.tp7-dates .tp7-d.due svg { color: var(--secondary) }
+.tp7-field.tp7-dates.tp7-dates .tp7-d.due.late svg { color: #d64545 }
+.task-section.task-section .meta-item.overdue { color: var(--danger); font-weight: 500 }

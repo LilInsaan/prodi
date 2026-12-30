@@ -1,0 +1,20 @@
+const list = await (await fetch('http://127.0.0.1:'+(process.env.PORT||9333)+'/json')).json();
+const pg = list.find((p) => p.url.includes('index.html') && !p.url.includes('surface='));
+const ws = new WebSocket(pg.webSocketDebuggerUrl);
+let id = 0; const wait = {};
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (wait[d.id]) { wait[d.id](d); delete wait[d.id]; } };
+await new Promise((r) => (ws.onopen = r));
+const call = (method, params = {}) => new Promise((r) => { const i = ++id; wait[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+const w = (ms) => new Promise((r) => setTimeout(r, ms));
+await call('Performance.enable');
+const get = (arr, n) => (arr.find((x) => x.name === n) || {}).value || 0;
+const run = async (label, js) => {
+  if (js) await call('Runtime.evaluate', { expression: js, awaitPromise: true });
+  await w(1500);
+  const a = (await call('Performance.getMetrics')).result.metrics; await w(5000);
+  const b = (await call('Performance.getMetrics')).result.metrics;
+  const f = (n) => ((get(b, n) - get(a, n)) / 5 * 100).toFixed(0);
+  console.log(label.padEnd(34), 'task', f('TaskDuration') + '%', 'script', f('ScriptDuration') + '%', 'style', f('RecalcStyleDuration') + '%', 'layout', f('LayoutDuration') + '%');
+};
+for (const step of JSON.parse(process.argv[2])) await run(step[0], step[1]);
+ws.close();

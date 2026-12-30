@@ -1,0 +1,50 @@
+/* The top of a page stays put; only the content below it scrolls. The page's title, tabs and toolbars sit outside the scrolling part, so nothing
+   slides under them and there is nothing to crop or fade. Scratchbook: name, page tabs and text toolbar are fixed, the text scrolls.
+   Task views: title and add bar are fixed, the task sections scroll. Home and lists: title and view tabs are fixed, the table scrolls. */
+/* --sp-side: the room kept free at the end side of a page (32px, or the Spark panel's 440px while it is docked beside the page; from 1280px
+   down the panel floats over the page and takes no room). --sp-in: how far a scrolling part reaches into that room, so its scrollbar sits at
+   the page's edge, or just before the docked panel, never under it. */
+.sheet-scroll {--sp-side: var(--sp-pad, 32px); --sp-in: 32px}
+@media (min-width: 1281px) { .sheet-scroll:is(.sp-docked *) {--sp-in: 14px} }
+@media (max-width: 1280px) { .sheet-scroll.sheet-scroll {--sp-side: 32px} }
+.sb2-sheet .scratch-sheet.scratch-sheet.scratch-sheet.scratch-sheet {overflow: hidden; padding-bottom: 0; padding-inline-end: 0}
+.sb2-sheet .scratch-sheet > .sheet-header, .sb2-sheet .scratch-sheet > .sb2-bar {position: static; flex: none; margin-inline-end: var(--sp-side, 32px)}
+.sb2-sheet .scratch-sheet > .rich-editor {flex: 1 1 0; min-height: 0; overflow: hidden}
+.sb2-sheet .scratch-sheet .rich-editor > .rich-top {position: static; flex: none; margin-inline-end: var(--sp-side, 32px)}
+.sb2-sheet .scratch-sheet .rich-editor > .rich-body {flex: 1 1 0; width: auto; min-height: 0; overflow-y: auto; overflow-x: hidden; clip-path: none; margin-inline-end: calc(var(--sp-side, 32px) - var(--sp-in, 32px)); padding-inline-end: var(--sp-in, 32px)}
+
+.sheet-scroll.sheet-scroll:has(> .task-sections) {overflow: hidden; padding-bottom: 0}
+.sheet-scroll.sheet-scroll:has(> .task-sections) > * {flex: none}
+.sheet-scroll.sheet-scroll:has(> .task-sections) > .task-sections {flex: 1 1 0; width: auto; min-height: 0; max-width: calc(880px + (var(--lay-grow, 1) - 1) * 8000px + var(--sp-in, 32px)); overflow-y: auto; padding-bottom: 72px; margin-inline-end: calc(-1 * var(--sp-in, 32px)); padding-inline-end: var(--sp-in, 32px)}
+
+.sheet-scroll.hm-scroll {overflow: hidden; padding-bottom: 0}
+.sheet-scroll.hm-scroll > * {flex: none}
+.sheet-scroll.hm-scroll > .hm-grid {flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 48px}
+
+/* Every other page with a title bar (Statistics, CRM, Board, Rewards...): the title and the controls under it are fixed, the last block scrolls. */
+.sheet-scroll.sheet-scroll:has(> .sheet-header):not(.scratch-sheet):not(:has(> .task-sections)) {overflow: hidden; padding-bottom: 0}
+.sheet-scroll.sheet-scroll:has(> .sheet-header):not(.scratch-sheet):not(:has(> .task-sections)) > * {flex: none}
+.sheet-scroll.sheet-scroll:has(> .sheet-header):not(.scratch-sheet):not(:has(> .task-sections)):not(:has(> .board)):not(:has(> .sb-scroll)) > :last-child {flex: 1 1 0; min-height: 0; overflow: auto; padding-bottom: 56px; margin-inline-end: calc(-1 * var(--sp-in, 32px)); padding-inline-end: var(--sp-in, 32px)}
+
+/* Statistics: the cards and the CRM section scroll as one block. */
+.sheet-scroll.sheet-scroll:has(> .sheet-header) > .sb-scroll.sb-scroll.sb-scroll {flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-bottom: 56px; margin-inline-end: calc(-1 * var(--sp-in, 32px)); padding-inline-end: var(--sp-in, 32px)}
+/* Board: the board fills what is left of the page; each column scrolls under its own name, and the columns scroll sideways. */
+.sheet-scroll.sheet-scroll:has(> .sheet-header) > .board.board {flex: 1 1 0; min-height: 0; overflow-x: auto; overflow-y: hidden}
+.sheet-scroll.sheet-scroll > .board > .board-column.board-column {max-height: 100%; overflow: hidden}
+.sheet-scroll.sheet-scroll > .board .board-column-body {flex: 1 1 auto; min-height: 0}
+
+/* Calendar page: title, tabs and bar stay; the calendar body scrolls. */
+.sheet-scroll.cv-scroll.cv-scroll {overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0}
+.cv-scroll.cv-scroll > .cv-head, .cv-scroll.cv-scroll > .cv-tabs, .cv-scroll.cv-scroll > .cv-bar {flex: 0 0 auto}
+.cv-scroll.cv-scroll > .cv-body {flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 32px}
+
+/* Agents: title, tabs and banner stay; the page content below them scrolls. */
+.sp7-scroll.s31-sp-agents {overflow: hidden}
+.agents-page.agents-page {flex: 1 1 auto; min-height: 0; align-self: stretch}
+.agents-page.agents-page > .sheet-scroll {flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column}
+.agents-page.agents-page .ag6-wrap {flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column}
+.agents-page.agents-page .ag6-wrap > :not(:last-child) {flex: 0 0 auto}
+.agents-page.agents-page .ag6-wrap > :last-child {flex: 1 1 auto; min-height: 0; overflow-y: auto}
+
+/* Settings: the page title stays while the sections scroll. */
+.sx-scroll.sx-scroll .sx-head {position: sticky; top: 0; z-index: 3; display: flow-root; height: auto; min-height: 0; padding-bottom: 14px; background: #fff; background: var(--ui-surface, #fff)}

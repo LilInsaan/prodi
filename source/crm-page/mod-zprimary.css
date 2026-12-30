@@ -1,0 +1,58 @@
+/* The one look of every main button (light theme): a solid key lit from above, in the main color the person
+   picked in Settings (--btn, --btn-ink and --btn-lift come from mod-zmaincolor.js). Each button keeps its own size, so toolbars and
+   dialogs do not move. Rewards, games and the dark theme keep their own buttons. Loads after mod-zlook and before mod-zset. */
+body:not(.theme-dark) .primary-button:not(.q-claim):not(#r),
+body:not(.theme-dark) .tb-primary:not(#r),
+body:not(.theme-dark) .sx-btn.primary:not(#r),
+body:not(.theme-dark) .lb-button.primary:not(#r),
+body:not(.theme-dark) .prodi-checkin-button.primary:not(#r),
+body:not(.theme-dark) .fx-primary:not(#r) {
+  border: 0; border-radius: 10px; color: var(--btn-ink); font-weight: 700; opacity: 1; cursor: pointer;
+  /* The lighter tone stays in the top 30 percent, above the letters, so they sit on the color their own tone was picked for. */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--btn) 80%, #fff), var(--btn) 30%);
+  box-shadow:
+    /* 1. Top light: the upper edge catches the light. */
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    /* 2. Bottom shade: the lower edge faces away from it. */
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+    /* 3. Contact shadow: thin and dark, where the button meets the page. */
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    /* 4. Outer glow: the button's own colour bouncing off the page. */
+    0 8px 24px -6px color-mix(in srgb, var(--btn) 60%, transparent),
+    /* The hover light, off until the pointer arrives. */
+    inset 0 0 0 60px transparent;
+  transition: box-shadow 0.15s ease, translate 0.15s ease;
+}
+/* Hover: a little lighter (a shadow fades, a gradient cannot) and a slightly stronger glow. */
+body:not(.theme-dark) .primary-button:not(.q-claim):not(#r):hover:not(:disabled),
+body:not(.theme-dark) .tb-primary:not(#r):hover:not(:disabled),
+body:not(.theme-dark) .sx-btn.primary:not(#r):hover:not(:disabled),
+body:not(.theme-dark) .lb-button.primary:not(#r):hover:not(:disabled),
+body:not(.theme-dark) .prodi-checkin-button.primary:not(#r):hover:not(:disabled),
+body:not(.theme-dark) .fx-primary:not(#r):hover:not(:disabled) {
+  opacity: 1; background: linear-gradient(180deg, color-mix(in srgb, var(--btn) 80%, #fff), var(--btn) 30%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -6px color-mix(in srgb, var(--btn) 75%, transparent), inset 0 0 0 60px var(--btn-lift);
+}
+/* Pressed: down one pixel, the shadow turns inward, the glow goes out. */
+body:not(.theme-dark) .primary-button:not(.q-claim):not(#r):active:not(:disabled),
+body:not(.theme-dark) .tb-primary:not(#r):active:not(:disabled),
+body:not(.theme-dark) .sx-btn.primary:not(#r):active:not(:disabled),
+body:not(.theme-dark) .lb-button.primary:not(#r):active:not(:disabled),
+body:not(.theme-dark) .prodi-checkin-button.primary:not(#r):active:not(:disabled),
+body:not(.theme-dark) .fx-primary:not(#r):active:not(:disabled) {
+  translate: 0 1px; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+/* The shadows are taken, so the keyboard ring is an outline. */
+body:not(.theme-dark) .primary-button:not(.q-claim):not(#r):focus-visible,
+body:not(.theme-dark) .tb-primary:not(#r):focus-visible,
+body:not(.theme-dark) .sx-btn.primary:not(#r):focus-visible,
+body:not(.theme-dark) .lb-button.primary:not(#r):focus-visible,
+body:not(.theme-dark) .prodi-checkin-button.primary:not(#r):focus-visible,
+body:not(.theme-dark) .fx-primary:not(#r):focus-visible {outline: 2px solid var(--ink); outline-offset: 2px}
+/* Disabled: flat and faded, nothing to press. */
+body:not(.theme-dark) .primary-button:not(.q-claim):not(#r):disabled,
+body:not(.theme-dark) .tb-primary:not(#r):disabled,
+body:not(.theme-dark) .sx-btn.primary:not(#r):disabled,
+body:not(.theme-dark) .lb-button.primary:not(#r):disabled,
+body:not(.theme-dark) .prodi-checkin-button.primary:not(#r):disabled,
+body:not(.theme-dark) .fx-primary:not(#r):disabled {opacity: 0.45; cursor: default; box-shadow: none}

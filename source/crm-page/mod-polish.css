@@ -1,0 +1,17 @@
+/* 1.5 polish. Rail badges: the scrolling rail list clipped the top of the first badge (Home). Room above the list, same layout. */
+.layout > nav.rail .rail-list:not(#r):not(#s) { padding-top: 10px !important; margin-top: -8px !important }
+/* Sign out at the bottom of the Settings list: a normal list item, separated from the groups above. */
+.sx-signout { margin-top: 14px }
+/* The scroll veil (mod-polish.js) for sticky bars other than the editor's toolbar (that one clips the text instead): a solid band in
+   the page colour over the gap above the bar, ending exactly at the bar's bottom edge. No blur and no fade below it. */
+.prodi-veiled { isolation: isolate }
+.prodi-veiled::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset-inline: -40px; top: calc(-1 * var(--veil-gap, 32px)); bottom: 0;
+  background: var(--sheet-bg, #fff); box-shadow: 0 1px 0 var(--ui-line, #e3e6eb) }
+.theme-dark .prodi-veiled::before { background: var(--sheet-bg, rgb(23 26 32)) }
+
+/* Settings search: the field's rounded frame shows focus. The input inside it drew its own square focus outline on top. */
+.sx-search.sx-search input:focus, .sx-search.sx-search input:focus-visible {outline: none; box-shadow: none}
+
+/* A confirmation (a title, one sentence and its buttons) sits in the middle of the window, the way a warning is expected to. Larger
+   dialogs keep their place near the top. */
+.overlay:has(> .dialog > h2.dialog-title + p.dialog-text + .dialog-actions:last-child) {align-items: center; padding-top: 0; padding-bottom: 0}

@@ -1,0 +1,15 @@
+.pf-block {position: relative; display: flex; align-items: center; margin: 6px 0; max-width: 520px; border: 1px solid var(--ui-line, #e3e6eb); border-radius: 12px; background: var(--ui-surface, #fff); user-select: none}
+.pf-block.ProseMirror-selectednode {outline: 2px solid var(--accent, #1f6b52); outline-offset: 1px}
+.pf-open {all: unset; display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; padding: 10px 12px; cursor: pointer; border-radius: 12px}
+.pf-open:focus-visible {outline: 2px solid var(--accent, #1f6b52)}
+.pf-label {display: flex; flex-direction: column; min-width: 0}
+.pf-name {font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.pf-size {font-size: 12px; color: var(--ui-muted, #6b7280)}
+.pf-image .pf-open {padding: 6px}
+.pf-image .pf-open img {display: block; max-width: 100%; max-height: 320px; border-radius: 8px}
+.pf-acts {display: flex; gap: 2px; padding-right: 8px; opacity: 0; transition: opacity 0.12s}
+.pf-block:hover .pf-acts, .pf-block:focus-within .pf-acts {opacity: 1}
+.pf-image .pf-acts {position: absolute; top: 8px; right: 8px; padding: 2px; border-radius: 8px; background: var(--ui-surface, #fff); box-shadow: var(--shadow-pop, 0 2px 8px rgb(0 0 0 / 0.2))}
+.pf-act {all: unset; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-size: 15px; cursor: pointer; color: var(--ui-muted, #6b7280)}
+.pf-act:hover {background: var(--ui-hover, rgb(0 0 0 / 0.06)); color: var(--ink, #111)}
+.pf-act.danger:hover {color: #d33}

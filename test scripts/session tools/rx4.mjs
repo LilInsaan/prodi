@@ -1,0 +1,17 @@
+import { ev, shot, close, sleep, send } from './drive.mjs';
+import { openRecord } from './nav.mjs';
+const w=+(process.argv[2]||1440);
+await send('Emulation.setDeviceMetricsOverride',{width:w,height:900,deviceScaleFactor:1,mobile:false});
+await sleep(400);
+await openRecord('contacts','Maria Example'); await sleep(300);
+console.log(await openRecord('companies','Harbour Roasters')); await sleep(1000);
+const tab=(t)=>ev(`[...document.querySelectorAll('.crm-pf-tab')].find(b=>b.textContent.startsWith(${JSON.stringify(t)}))?.click()`);
+await tab('Details'); await sleep(500); await shot('pf-details.png');
+await tab('Connections'); await sleep(500); await shot('pf-conn.png');
+await tab('Timeline'); await sleep(300);
+await ev(`document.querySelector('.crm-composer-start')?.click()`); await sleep(400); await shot('pf-compose.png');
+await ev(`document.querySelector('.crm-pf-spark')?.click()`); await sleep(900); await shot('pf-spark.png');
+await ev(`document.querySelector('.sp-dock .ta7-icon[aria-label="Close"]')?.click()`); await sleep(300);
+await ev(`document.querySelector('.crm-pf-company')?.click()`); await sleep(1200); await shot('pf-company.png');
+console.log(await ev(`document.querySelector('.crm-pf')?.innerText.slice(0,200)`));
+close();

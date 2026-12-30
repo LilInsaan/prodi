@@ -1,0 +1,14 @@
+/* Lists (mod-lists.js). A bulleted or numbered list inside a checklist item keeps its own markers: the checklist's flex row and
+   hidden marker apply to checklist items only. */
+.rich-content ul[data-type=taskList] li > div > ul:not([data-type=taskList]) > li,
+.rich-content ul[data-type=taskList] li > div > ol > li {display: list-item; gap: 0; margin-inline-start: 0}
+.rich-content ul[data-type=taskList] li > div > ul:not([data-type=taskList]) {list-style: disc; padding-inline-start: 1.4em}
+.rich-content ul[data-type=taskList] li > div > ol {list-style: decimal; padding-inline-start: 1.6em}
+
+/* Each item is drawn in the direction of its own text, whatever the interface language (an older rule turned it around in the
+   Arabic interface, which put an Arabic item's box and bullet on the wrong side). */
+.rich-content li:has(> p:dir(rtl)), .rich-content li:has(> div > p:dir(rtl)) {direction: rtl}
+.rich-content li:has(> p:dir(ltr)), .rich-content li:has(> div > p:dir(ltr)) {direction: ltr}
+
+.hm-grid.hm-solo.hm-solo {grid-template-columns: minmax(0, 1fr)}
+.hm-group:has(> .hm-group-head > .hm-fold > .hm-group-title:empty) > .hm-group-head {display: none}

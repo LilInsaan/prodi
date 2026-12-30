@@ -1,0 +1,3 @@
+/* The fan fix: the Christmas lights no longer animate a glow filter on every bulb forever (it kept the GPU busy at about 45 percent
+   even when the app was idle). The lights stay lit and coloured; they just do not pulse. */
+.s32-decor.xmas .s32-bulb.s32-bulb { animation: none; filter: none; opacity: 1 }

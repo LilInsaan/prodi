@@ -1,0 +1,25 @@
+const list = await (await fetch('http://127.0.0.1:'+(process.env.PORT||9333)+'/json')).json();
+const pg = list.find((p) => p.url.includes('index.html') && !p.url.includes('surface='));
+const ws = new WebSocket(pg.webSocketDebuggerUrl);
+let id = 0; const wait = {};
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (wait[d.id]) { wait[d.id](d); delete wait[d.id]; } };
+await new Promise((r) => (ws.onopen = r));
+const call = (method, params = {}) => new Promise((r) => { const i = ++id; wait[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+const w = (ms) => new Promise((r) => setTimeout(r, ms));
+if (process.argv[2]) { await call('Runtime.evaluate', { expression: process.argv[2], awaitPromise: true, returnByValue: true }); await w(1500); }
+await call('Profiler.enable'); await call('Profiler.setSamplingInterval', { interval: 500 }); await call('Profiler.start');
+const m0 = (await call('Performance.getMetrics')).result;
+await call('Performance.enable');
+const a = (await call('Performance.getMetrics')).result.metrics; await w(5000);
+const b = (await call('Performance.getMetrics')).result.metrics;
+const prof = (await call('Profiler.stop')).result.profile;
+const get = (arr, n) => (arr.find((x) => x.name === n) || {}).value || 0;
+for (const n of ['TaskDuration', 'ScriptDuration', 'LayoutDuration', 'RecalcStyleDuration']) console.log(n, ((get(b, n) - get(a, n)) / 5 * 100).toFixed(0) + '% of a core');
+const self = {}; const nodes = Object.fromEntries(prof.nodes.map((n) => [n.id, n]));
+const dt = prof.timeDeltas; prof.samples.forEach((s, i) => { const n = nodes[s]; const k = (n.callFrame.functionName || '(anon)') + ' ' + (n.callFrame.url.split('/').pop()) + ':' + n.callFrame.lineNumber; self[k] = (self[k] || 0) + (dt[i] || 0); });
+const parent={};prof.nodes.forEach(n=>(n.children||[]).forEach(c=>parent[c]=n.id));
+const callers={};prof.samples.forEach((sid,i)=>{const n=nodes[sid];if(n.callFrame.functionName==='getBoundingClientRect'){let chain=[];let p=parent[sid];let d=0;while(p&&d<4){const q=nodes[p];chain.push((q.callFrame.functionName||'(anon)')+':'+q.callFrame.lineNumber);p=parent[p];d++}const k=chain.join(' < ');callers[k]=(callers[k]||0)+(dt[i]||0)}});
+console.log('getBoundingClientRect callers:\n'+Object.entries(callers).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>Math.round(v/1000)+'ms '+k).join('\n'));
+const tot = Object.values(self).reduce((x, y) => x + y, 0);
+console.log(Object.entries(self).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([k, v]) => (100 * v / tot).toFixed(1) + '% ' + k).join('\n'));
+ws.close();

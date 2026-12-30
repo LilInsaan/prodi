@@ -1,0 +1,69 @@
+/* CRM in Statistics, and the CRM link on tasks. Plain selectors: inject.py adds the prefix and !important. */
+
+.sb-page .sb-grid { width: 100%; }
+.sc-section { max-width: 1040px; margin: 34px auto 0; display: flex; flex-direction: column; gap: 14px; }
+.sc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.sc-head h2 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 750; letter-spacing: -0.01em; color: var(--ink); }
+.sc-head p { margin: 2px 0 0; font-size: 13px; font-weight: 500; color: var(--secondary); }
+.sc-grid { margin: 0; max-width: none; }
+.sc-about { margin: -6px 0 0; font-size: 12.5px; line-height: 1.4; font-weight: 500; color: var(--secondary); }
+.sc-card .sb-card-head h2 { color: var(--ink); font-size: 14px; }
+
+.sc-bars .sb-bar small { min-height: 13px; }
+.sc-col { width: 100%; max-width: 28px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 3px 3px; overflow: hidden; opacity: 0.55; gap: 1px; }
+.sc-col span { display: block; min-height: 2px; }
+.sb-bar.current .sc-col { opacity: 1; }
+
+.sc-keys { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.sc-keys li { display: inline-flex; align-items: center; gap: 6px; color: var(--secondary); font-weight: 500; }
+.sc-keys i { width: 9px; height: 9px; border-radius: 3px; display: block; }
+.sc-keys b { color: var(--ink); font-weight: 650; }
+
+.sc-facts { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--ui-line); display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.sc-facts li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--secondary); font-weight: 500; }
+.sc-facts b { color: var(--ink); font-weight: 650; text-align: end; }
+.sc-facts li.warn, .sc-facts li.warn b { color: var(--ember); }
+
+.sc-link { all: unset; align-self: flex-start; cursor: pointer; font-size: 13px; font-weight: 650; color: var(--ink); border-bottom: 1px solid var(--ui-line-strong); padding-bottom: 1px; }
+.sc-link:hover { border-bottom-color: var(--ink); }
+.sc-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.sc-hbars .sb-hbar { grid-template-columns: 124px minmax(0, 1fr) minmax(40px, auto); }
+.sc-hbars .sb-hbar small { white-space: nowrap; }
+.sc-quiet li { grid-template-columns: 18px minmax(0, 1fr) auto; }
+.sc-quiet li button { color: var(--ink); }
+
+.sc-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sc-rank li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "who bar" "who time"; align-items: center; column-gap: 12px; row-gap: 2px; font-size: 13.5px; }
+.sc-rank li button { all: unset; grid-area: who; cursor: pointer; display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink); font-weight: 550; }
+.sc-rank li button span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-rank li button:hover span { text-decoration: underline; }
+.sc-rank li i { grid-area: bar; height: 8px; border-radius: 999px; background: var(--fill-segment); overflow: hidden; display: block; }
+.sc-rank li i b { height: 100%; display: block; border-radius: 999px; background: var(--ink); }
+.sc-hbars .sb-hbar b { background: var(--ink); }
+.sc-rank li small { grid-area: time; color: var(--secondary); font-size: 12px; font-weight: 600; }
+
+/* The contact, company or deal a task is for. */
+.sc-chip { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; flex: none; max-width: 170px; padding: 1px 9px 1px 7px; border-radius: 999px; border: 1px solid var(--ui-line); background: var(--fill-soft); color: var(--secondary); font-size: 12px; font-weight: 600; line-height: 1.5; cursor: pointer; }
+.sc-chip:hover { color: var(--ink); border-color: var(--ui-line-strong); }
+.sc-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-chip svg { flex: none; }
+.sc-chip.big { max-width: 260px; font-size: 13px; padding: 3px 11px 3px 9px; color: var(--ink); }
+.hm-name .sc-chip { margin-inline-start: 8px; }
+
+.sc-anchor { position: relative; }
+.sc-field { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.sc-unlink { all: unset; cursor: pointer; width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; color: var(--secondary); }
+.sc-unlink:hover { background: var(--ui-hover); color: var(--ink); }
+.sc-unlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sc-catch { position: fixed; inset: 0; z-index: 70; }
+.sc-pop { position: fixed; z-index: 71; box-sizing: border-box; background: var(--ui-surface); border: 1px solid var(--ui-line-strong); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.sc-input { box-sizing: border-box; width: 100%; height: 34px; border-radius: 9px; border: 1px solid var(--ui-line-strong); background: var(--ui-surface); color: var(--ink); padding: 0 10px; font: inherit; font-size: 13.5px; }
+.sc-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sc-results { display: flex; flex-direction: column; max-height: 260px; overflow-y: auto; }
+.sc-result { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 9px; cursor: pointer; }
+.sc-result:hover, .sc-result:focus-visible { background: var(--ui-hover); }
+.sc-result span { display: flex; flex-direction: column; min-width: 0; }
+.sc-result b { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-result small { font-size: 12px; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

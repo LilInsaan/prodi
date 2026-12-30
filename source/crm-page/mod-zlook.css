@@ -1,0 +1,97 @@
+/* The 1.7 look, light theme only: a picture behind the top of every page, a shell the main colour on icons, tints and pills (--look, mod-zmaincolor.js), colour on the view icons, solid status
+   pills, glass view tabs and one glossy create button. It only paints: no element is hidden, and the dark theme is untouched.
+   :not(#r) outranks the older rules for the same elements. */
+.prodi-app {--look-line: rgba(38, 34, 48, 0.13)}
+body:not(.theme-dark) .prodi-app:not(#r) {--s31-chrome: var(--look-top); background: linear-gradient(180deg, var(--look-top), var(--look-bottom))}
+
+/* The picture. Home and lists show it tall; every other page gets a low, faint band of the same picture. */
+main.sheet {--look-flip: 1}
+[dir="rtl"] main.sheet {--look-flip: -1}
+body:not(.theme-dark) main.sheet:not(#r)::before {background: var(--look-veil-low) 0 0 / 100% 100% no-repeat, var(--look-pic) 50% var(--look-at) / cover no-repeat; filter: none; height: 190px; opacity: 0.5; transform: scaleX(var(--look-flip));
+  mask-image: linear-gradient(#000 20%, transparent); mask-composite: add}
+body:not(.theme-dark) main.hm-sheet:not(#r)::before {height: 290px; opacity: 1; background-image: var(--look-veil), var(--look-pic); mask-image: linear-gradient(#000 60%, transparent)}
+body:not(.theme-dark) main.cv-sheet:not(#r)::before {height: 290px; opacity: 1; background-image: var(--look-veil), var(--look-pic); mask-image: linear-gradient(#000 60%, transparent)}
+
+/* Home's greeting sits in the picture. */
+/* Both heads keep one height, so the tabs stay put between List and Calendar, with or without the line under the greeting. */
+body:not(.theme-dark) .hm-head:not(#r) {padding-top: 40px; min-height: 98px; align-items: flex-start}
+body:not(.theme-dark) .cv-sheet .cv-head:not(#r):has(+ .cv-tabs) {padding-top: 40px; min-height: 98px; box-sizing: border-box; align-items: flex-start}
+body:not(.theme-dark) .cv-sheet .cv-head:not(#r):has(+ .cv-tabs) h1 {font-size: 34px; color: var(--look-ink)}
+body:not(.theme-dark) .cv-sheet .cv-tabs:not(#r) {margin-top: 36px}
+body:not(.theme-dark) .hm-greet:not(#r) {font-size: 34px; color: var(--look-ink)}
+body:not(.theme-dark) .hm-occasion:not(#r) {font-size: 14px; line-height: 20px; color: var(--look-ink); opacity: 0.82}
+body:not(.theme-dark) .hm-tabs:not(#r) {margin-top: 34px; margin-bottom: 22px}
+body:not(.theme-dark) .hm-agenda:not(#r) {max-height: calc(100vh - 356px)}
+@media (max-height: 760px) {
+  body:not(.theme-dark) .hm-head:not(#r) {padding-top: 8px; min-height: 66px}
+  body:not(.theme-dark) .cv-sheet .cv-head:not(#r):has(+ .cv-tabs) {padding-top: 8px; min-height: 66px}
+  body:not(.theme-dark) .cv-sheet .cv-tabs:not(#r) {margin-top: 12px}
+  body:not(.theme-dark) .hm-tabs:not(#r) {margin-top: 12px; margin-bottom: 16px}
+  body:not(.theme-dark) main.hm-sheet:not(#r)::before {height: 220px}
+  body:not(.theme-dark) main.cv-sheet:not(#r)::before {height: 220px}
+  body:not(.theme-dark) .hm-agenda:not(#r) {max-height: calc(100vh - 290px)}
+}
+
+/* A dark photo: the greeting turns white. */
+body.head-dim:not(.theme-dark) .hm-greet:not(#r) {color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35)}
+body.head-dim:not(.theme-dark) .hm-occasion:not(#r) {color: #fff; opacity: 1; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4)}
+body.head-dim:not(.theme-dark) .hm-summary:not(#r) {color: #fff}
+body.head-dim:not(.theme-dark) .cv-sheet .cv-head:not(#r):has(+ .cv-tabs) h1 {color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35)}
+
+/* View tabs on glass. The glass is a layer of its own, behind the tabs: on the bar itself it would trap the bar's menus under the page. */
+body:not(.theme-dark) .vt-tabs:not(#r) {position: relative; width: fit-content; max-width: 100%; gap: 2px; padding: 4px; border-bottom: 0}
+body:not(.theme-dark) .vt-tabs:not(#r)::before {content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none; background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 6px 20px -8px rgba(38, 34, 48, 0.28)}
+body:not(.theme-dark) .vt-tabs:not(#r) > * {position: relative}
+body:not(.theme-dark) .vt-tabs .vt-grow:not(#r) {flex: 0 0 0px; width: 0; min-width: 0}
+body:not(.theme-dark) .vt-tab:not(#r) {height: 32px; padding: 0 12px; margin: 0; border: 0; border-radius: 9px}
+body:not(.theme-dark) .vt-tab:not(#r):not(.on):hover {background: rgba(255, 255, 255, 0.6)}
+body:not(.theme-dark) .vt-tab.on:not(#r) {background: #fff; box-shadow: 0 1px 3px rgba(38, 34, 48, 0.18)}
+body:not(.theme-dark) .vt-tab.on:not(#r) svg {color: var(--look)}
+
+/* Rail: the page you are on, and the create button. */
+body:not(.theme-dark) .layout > nav.rail .rail-item.active:not(#r) {color: var(--look)}
+body:not(.theme-dark) .layout > nav.rail .rail-item.s31-create:not(#r) {background: linear-gradient(180deg, color-mix(in srgb, var(--btn) 82%, #fff), var(--btn)); color: var(--btn-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 10px -3px color-mix(in srgb, var(--look) 60%, transparent)}
+body:not(.theme-dark) .layout > nav.rail .rail-item.s31-create:not(#r):hover {background: linear-gradient(180deg, color-mix(in srgb, var(--btn) 72%, #fff), color-mix(in srgb, var(--btn) 90%, #fff))}
+body:not(.theme-dark) .layout > nav.rail .rail-item .rail-badge:not(#r) {background: #e0316f}
+
+/* Sidebar: icons in the main color; only warnings keep their own. */
+body:not(.theme-dark) .sidebar .view-link:not(#r) .view-icon svg {color: var(--look)}
+body:not(.theme-dark) .sidebar .category-main:not(#r) .category-icon svg {color: var(--look)}
+body:not(.theme-dark) .sidebar .category-main[data-cat="overdue"]:not(#r) .category-icon svg {color: #d9363e}
+body:not(.theme-dark) .sidebar .category-main[data-cat="deadline"]:not(#r) .category-icon svg {color: #e07a12}
+body:not(.theme-dark) .sidebar .category-main[data-cat="high"]:not(#r) .category-icon svg {color: #e0316f}
+body:not(.theme-dark) .sidebar .view-link.active:not(#r) {background: color-mix(in srgb, var(--look) 11%, transparent)}
+body:not(.theme-dark) .sidebar .list-link.active:not(#r) {background: color-mix(in srgb, var(--look) 11%, transparent)}
+body:not(.theme-dark) .sidebar .category-row.active .category-main:not(#r) {background: color-mix(in srgb, var(--look) 11%, transparent)}
+
+/* Home's table and agenda: lighter lines, soft depth, solid status, filled flags. */
+body:not(.theme-dark) .hm-card:not(#r) {border-color: var(--look-line); box-shadow: 0 10px 30px -22px rgba(38, 34, 48, 0.4)}
+body:not(.theme-dark) .hm-agenda:not(#r) {border-color: var(--look-line)}
+body:not(.theme-dark) .add-bar:not(#r) {background: #fff; box-shadow: inset 0 0 0 1px var(--look-line), 0 6px 18px -14px rgba(38, 34, 48, 0.4)}
+body:not(.theme-dark) .add-bar:not(#r):focus-within {box-shadow: inset 0 0 0 1px var(--look), 0 0 0 3px color-mix(in srgb, var(--look) 16%, transparent)}
+body:not(.theme-dark) .add-bar .add-circle:not(#r) {border-color: var(--look)}
+/* The add bar is as wide as the table under it. */
+.hm-main .add-bar:not(#r) {max-width: none}
+body:not(.theme-dark) .hm-row:not(#r):hover {background: color-mix(in srgb, var(--look) 5%, transparent)}
+body:not(.theme-dark) .hm-status:not(#r) {background: #e9ebf1; color: #4d5562}
+body:not(.theme-dark) .hm-status[data-st="progress"]:not(#r) {background: var(--look-deep); color: #fff}
+body:not(.theme-dark) .hm-status[data-st="postponed"]:not(#r) {background: #f6b93b; color: #3d2a00}
+body:not(.theme-dark) .hm-pri-tag:not(#r) svg path {fill: currentColor}
+body:not(.theme-dark) .hm-anytime-item:not(#r) {background: color-mix(in srgb, var(--look) 7%, transparent)}
+body:not(.theme-dark) .hm-anytime-item:not(#r):hover {background: color-mix(in srgb, var(--look) 13%, transparent)}
+
+/* Right to left, an agenda block's edge takes its list's colour too. */
+[dir="rtl"] .hm-block:not(#r) {border-right-color: var(--lc, #3e7bfa)}
+[dir="rtl"] .cv-chip:not(#r) {border-right-color: var(--lc, #3e7bfa)}
+
+/* The points card keeps its ring, week and streak, in the main colour. */
+body:not(.theme-dark) .rc31:not(#r) {background: linear-gradient(165deg, #fff 30%, color-mix(in srgb, var(--look) 9%, #fff)); border-color: color-mix(in srgb, var(--look) 22%, transparent); box-shadow: 0 10px 26px -20px color-mix(in srgb, var(--look) 70%, transparent)}
+body:not(.theme-dark) .rc31:not(#r):hover {border-color: color-mix(in srgb, var(--look) 45%, transparent)}
+body:not(.theme-dark) .rc31-track:not(#r) {stroke: color-mix(in srgb, var(--look) 18%, #fff)}
+body:not(.theme-dark) .rc31-bar:not(#r) {background: color-mix(in srgb, var(--look) 14%, #fff)}
+body:not(.theme-dark) .rc31-lvl:not(#r) {background: linear-gradient(180deg, color-mix(in srgb, var(--look-deep) 86%, #fff), var(--look-deep)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35)}
+
+/* The picture settles into place once when a page opens; it never loops, so it costs nothing afterwards. */
+@keyframes look-in {from {scale: 1.1}}
+@media (prefers-reduced-motion: no-preference) { body:not(.theme-dark) main.hm-sheet:not(#r)::before {transform-origin: 50% 0; animation: look-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both} }

@@ -1,0 +1,5 @@
+/* About: the credit lines in Settings, About Prodi. Plain rows; the name is a link, the heart is the emoji. */
+.ab-line { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.ab-link { color: var(--sx-accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; border-radius: 3px; }
+.ab-link:hover { text-decoration-thickness: 2px; }
+.ab-link:focus-visible { outline: 2px solid var(--sx-accent); outline-offset: 2px; }

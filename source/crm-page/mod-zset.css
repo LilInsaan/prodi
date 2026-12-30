@@ -1,0 +1,81 @@
+/* Settings, polished: the picture behind each page's title, colours that follow it, one width and one row height everywhere, and small
+   motion when a page opens or a switch flips. The layout fixes hold in both themes; the picture and the colours are light theme only.
+   :not(#r) outranks the older rules for the same elements. */
+
+/* The page. */
+.settings-window.sx-win .sx-scroll:not(#r) {position: relative}
+.settings-window.sx-win .sx-col:not(#r) {position: relative; padding: 44px 56px 96px}
+.settings-window.sx-win .sx-head:not(#r) {position: static; background: none; border-bottom: 0; padding: 0; margin: 0 0 40px; min-height: 58px; display: flex; align-items: center; gap: 8px 24px}
+.settings-window.sx-win .sx-titlebox:not(#r) {flex: 1 1 0; width: auto; min-width: 0; gap: 4px}
+.settings-window.sx-win .sx-head > .sx-btn:not(#r) {flex: none; height: 34px; padding: 0 14px}
+.settings-window.sx-win .sx-title:not(#r) {font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em}
+.settings-window.sx-win .sx-desc:not(#r) {font-size: 14px; line-height: 20px; font-weight: 500}
+.settings-window.sx-win .sx-section-title:not(#r) {font-size: 15px; line-height: 22px; font-weight: 700}
+body:not(.theme-dark) .settings-window.sx-win .sx-scroll:not(#r)::before {content: ""; position: absolute; top: 0; left: 0; right: 0; height: 190px; pointer-events: none; background: var(--look-veil) 0 0 / 100% 100% no-repeat, var(--look-pic) 50% var(--look-at) / cover no-repeat; mask-image: linear-gradient(#000 35%, transparent); transform: scaleX(1)}
+[dir="rtl"] .settings-window.sx-win .sx-scroll:not(#r)::before {transform: scaleX(-1)}
+.theme-dark .settings-window.sx-win .sx-scroll:not(#r)::before {display: none}
+body:not(.theme-dark) .settings-window.sx-win .sx-title:not(#r) {color: var(--look-ink)}
+body:not(.theme-dark) .settings-window.sx-win .sx-desc:not(#r) {color: var(--look-ink); opacity: 0.84}
+body.head-dim:not(.theme-dark) .settings-window.sx-win .sx-title:not(#r) {color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35)}
+body.head-dim:not(.theme-dark) .settings-window.sx-win .sx-desc:not(#r) {color: #fff; opacity: 1; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4)}
+
+/* Colours: every control that is on takes the picture's colour. */
+body:not(.theme-dark) .settings-window.sx-win:not(#r) {--sx-accent: var(--look-deep); --sx-accent-soft: color-mix(in srgb, var(--look) 18%, transparent); --sx-line: rgba(38, 34, 48, 0.12); --sx-line2: rgba(38, 34, 48, 0.2)}
+body:not(.theme-dark) .settings-window.sx-win .sx-switch.on:not(#r) {background: var(--look-deep)}
+body:not(.theme-dark) .settings-window.sx-win .switch-track.on:not(#r) {background: var(--look-deep)}
+body:not(.theme-dark) .settings-window.sx-win .sx32-choice.on:not(#r) {border-color: var(--look-deep); box-shadow: 0 0 0 1px var(--look-deep)}
+body:not(.theme-dark) .settings-window.sx-win .choice-card.selected:not(#r) {border-color: var(--look-deep); box-shadow: 0 0 0 1px var(--look-deep); background: color-mix(in srgb, var(--look) 5%, #fff)}
+body:not(.theme-dark) .settings-window.sx-win .zh-choice.on .zh-art:not(#r) {box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--look-deep)}
+body:not(.theme-dark) .settings-window.sx-win .ag31-tabs button.on:not(#r) {border-bottom-color: var(--look-deep)}
+
+body:not(.theme-dark) .settings-window.sx-win .sx32-choice.on .sx32-choice-dot:not(#r) {border-color: var(--look-deep)}
+body:not(.theme-dark) .settings-window.sx-win .sx32-profile:not(#r) {background: linear-gradient(120deg, #fff 35%, color-mix(in srgb, var(--look) 14%, #fff)); border-color: color-mix(in srgb, var(--look) 24%, transparent); border-radius: 12px; box-shadow: 0 10px 28px -22px rgba(38, 34, 48, 0.38)}
+
+/* Cards and rows: one card, one row height, one inset. */
+body:not(.theme-dark) .settings-window.sx-win .sx-card:not(#r) {border-color: var(--sx-line); border-radius: 12px; background: #fff; box-shadow: 0 10px 28px -22px rgba(38, 34, 48, 0.38)}
+.settings-window.sx-win .sx-row:not(#r) {min-height: 60px}
+.settings-window.sx-win .sx-select select:not(#r) {height: 100%; min-height: 0; margin: 0}
+.settings-window.sx-win .sx-select:not(#r) {height: 32px}
+.settings-window.sx-win .sx-select .sx-chev:not(#r) {top: 9px}
+.settings-window.sx-win .sx-knob:not(#r) {box-shadow: 0 1px 2px rgba(20, 16, 30, 0.3); transition: inset-inline-start 0.24s cubic-bezier(0.3, 1.5, 0.5, 1), width 0.16s ease}
+.settings-window.sx-win .sx-switch:active .sx-knob:not(#r) {width: 19px}
+.settings-window.sx-win .sx-switch.on:active .sx-knob:not(#r) {inset-inline-start: 13px}
+
+/* Rewards: the mood choices are cards already, so they lose the card around them; the rows below get one, like every other row. */
+.settings-window.sx-win .sx-card:not(#r):has(> .sx-legacy > .mood-grid) {border: 0; background: none; box-shadow: none}
+.settings-window.sx-win .mood-grid:not(#r) {padding: 0; gap: 10px}
+.settings-window.sx-win .set-block-body:not(#r) {border: 1px solid var(--sx-line); border-radius: 12px; overflow: hidden}
+body:not(.theme-dark) .settings-window.sx-win .set-block-body:not(#r) {background: #fff; box-shadow: 0 10px 28px -22px rgba(38, 34, 48, 0.38)}
+.settings-window.sx-win .switch-row:not(#r) {padding-inline: 20px}
+.settings-window.sx-win .set-page > .secondary-button:not(#r) {width: fit-content; padding-inline: 14px; border-radius: 8px}
+body:not(.theme-dark) .settings-window.sx-win .level-card:not(#r) {background: linear-gradient(120deg, #fff 35%, color-mix(in srgb, var(--look) 14%, #fff)); border: 1px solid color-mix(in srgb, var(--look) 24%, transparent); border-radius: 12px; color: var(--look-ink); box-shadow: 0 10px 28px -22px rgba(38, 34, 48, 0.38)}
+body:not(.theme-dark) .settings-window.sx-win .level-card .level-text strong:not(#r) {color: var(--look-ink)}
+body:not(.theme-dark) .settings-window.sx-win .level-card .level-text > span:not(#r) {color: var(--look-ink); opacity: 0.8}
+body:not(.theme-dark) .settings-window.sx-win .level-card .level-badge:not(#r) {background: linear-gradient(180deg, color-mix(in srgb, var(--look-deep) 84%, #fff), var(--look-deep)); border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4)}
+body:not(.theme-dark) .settings-window.sx-win .level-card .level-badge span:not(#r) {color: #fff}
+body:not(.theme-dark) .settings-window.sx-win .prodi-level-bar:not(#r) {background: color-mix(in srgb, var(--look) 16%, #fff)}
+body:not(.theme-dark) .settings-window.sx-win .prodi-level-bar span:not(#r) {background: var(--look-deep)}
+.theme-dark .settings-window.sx-win .switch-track.on .switch-knob:not(#r) {background: var(--sx-card)}
+
+/* Agents stands where every other page stands, with the same title. */
+.settings-window.sx-win .sx32-agents .agents-page:not(#r) {padding: 0}
+.settings-window.sx-win .sx32-agents .ag6-header:not(#r) {min-height: 58px; margin: 0 0 40px; align-items: center}
+.settings-window.sx-win .sx32-agents .ag6-header .title-display:not(#r) {font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em}
+body:not(.theme-dark) .settings-window.sx-win .sx32-agents .ag6-header .title-display:not(#r) {color: var(--look-ink)}
+body.head-dim:not(.theme-dark) .settings-window.sx-win .sx32-agents .ag6-header .title-display:not(#r) {color: #fff}
+
+/* The list of pages: a warm surface, an icon in its own colour, the open page tinted. */
+body:not(.theme-dark) .settings-window.sx-win .sx-nav:not(#r) {background: color-mix(in srgb, var(--look) 3%, #fff)}
+body:not(.theme-dark) .settings-window.sx-win .sx-item:not(#r):hover {background: color-mix(in srgb, var(--look) 7%, transparent)}
+body:not(.theme-dark) .settings-window.sx-win .sx-item.current:not(#r) {background: color-mix(in srgb, var(--look) 13%, transparent); color: var(--look-ink)}
+body:not(.theme-dark) .settings-window.sx-win .sx-item .sx-icon:not(#r) {color: var(--look)}
+
+/* A page arrives once, section by section, and then nothing moves. Backwards only: a finished animation must not trap a menu. */
+@keyframes sx-in {from {opacity: 0; transform: translateY(8px)}}
+@media (prefers-reduced-motion: no-preference) {
+  .settings-window.sx-win .sx-page > *:not(#r) {animation: sx-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) backwards}
+  .settings-window.sx-win .sx-page > *:nth-child(2):not(#r) {animation-delay: 0.04s}
+  .settings-window.sx-win .sx-page > *:nth-child(3):not(#r) {animation-delay: 0.08s}
+  .settings-window.sx-win .sx-page > *:nth-child(n+4):not(#r) {animation-delay: 0.12s}
+  .settings-window.sx-win .sx32-agents:not(#r) {animation: sx-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) backwards}
+}

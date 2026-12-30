@@ -1,0 +1,104 @@
+/* Christmas mode v3. Static layers, plus transform/opacity animations that run on the compositor only while something is on show.
+   Stacking: snow, frost, lights, holly and the tree sit at 21, above the page and below every menu, popup, card and dialog (the lowest of
+   those is 25). Ornaments, the stage (Santa and the visitors) and the gift sit at 261, just above the title bar (260) and below every
+   dialog and popup that opens over the page (300 and up). Nothing of Christmas is ever drawn over a popup. */
+
+.xm-root { position: fixed; inset: 0; pointer-events: none; z-index: 21; overflow: hidden; contain: layout paint style }
+.xm-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.xm-frost { position: absolute; left: 0; right: 0; bottom: -9px; height: 32px; z-index: 1; pointer-events: none; background-size: 800px 32px; background-repeat: repeat-x; filter: drop-shadow(0 -1px 1px rgba(92, 128, 176, 0.28)) }
+.xm-dark .xm-frost { filter: brightness(0.88) }
+.xm-orn { position: fixed; left: 0; top: 0; width: 100%; height: 60px; z-index: 261; pointer-events: none }
+.xm-snow { z-index: 3; overflow: hidden }
+/* Snow (mod-xmas.js): each depth is a wrapper that sways and a tiled layer inside it that falls, both CSS animations of transform only,
+   so the compositor runs them. Durations, delays and distances are set per layer inline (longhands here, so they do not override them). */
+.xm-sw { position: absolute; top: 0; height: 100%; will-change: transform; pointer-events: none; animation-name: xm-sway; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate }
+.xm-sl { position: absolute; left: 0; width: 100%; will-change: transform; pointer-events: none; animation-name: xm-fall; animation-timing-function: linear; animation-iteration-count: infinite }
+@keyframes xm-sway { from { transform: translate3d(calc(-1 * var(--amp, 12px)), 0, 0) } to { transform: translate3d(var(--amp, 12px), 0, 0) } }
+@keyframes xm-fall { from { transform: translate3d(0, 0, 0) } to { transform: translate3d(0, var(--fall, 512px), 0) } }
+/* Snow crystals near the eye: a fall, a drift with a lean, and the turning strip of frames. */
+.xm-cr { position: absolute; top: 0; will-change: transform; animation-name: xm-crfall; animation-timing-function: linear; animation-iteration-count: infinite }
+.xm-cd { will-change: transform; animation-name: xm-crdrift; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate }
+.xm-cw { overflow: hidden; contain: strict }
+.xm-cw img { display: block; width: 2400%; height: 100%; max-width: none; will-change: transform; animation-name: xm-crturn; animation-timing-function: steps(24); animation-iteration-count: infinite }
+@keyframes xm-crfall { from { transform: translate3d(0, -40px, 0) } to { transform: translate3d(0, 100vh, 0) } }
+@keyframes xm-crdrift { from { transform: translate3d(-22px, 0, 0) rotate(-24deg) } to { transform: translate3d(22px, 0, 0) rotate(24deg) } }
+@keyframes xm-crturn { from { transform: translate3d(0, 0, 0) } to { transform: translate3d(-100%, 0, 0) } }
+.xm-still .xm-cr, .xm-still .xm-cd, .xm-still .xm-cw img { animation-play-state: paused }
+/* While the window is minimized or hidden everything Christmas stands still. With less motion asked for, nothing moves at all. */
+.xm-still .xm-sw, .xm-still .xm-sl, .xm-still .xm-hg { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .xm-sw, .xm-sl, .xm-hg { animation-name: none } }
+
+/* Ornaments on threads: the wrapper rotates about the top edge (animated from script). */
+.xm-o { position: absolute; top: 0; width: 0; height: 0; transform-origin: 50% 0; will-change: transform; animation-name: xm-pend; animation-duration: 3.2s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate }
+/* three fixed reaches (a variable in keyframes would keep the animation off the compositor) */
+@keyframes xm-pend { from { transform: rotate(-2.4deg) } to { transform: rotate(2.4deg) } }
+@keyframes xm-pend2 { from { transform: rotate(-3.4deg) } to { transform: rotate(3.4deg) } }
+@keyframes xm-pend3 { from { transform: rotate(-4.4deg) } to { transform: rotate(4.4deg) } }
+.xm-o.xm-p2 { animation-name: xm-pend2 }
+.xm-o.xm-p3 { animation-name: xm-pend3 }
+.xm-oi { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 50% 0 }
+.xm-o span img { pointer-events: auto; cursor: pointer }
+/* a glint of light that travels across the glass now and then */
+.xm-glint { position: absolute; display: block; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.8) 25%, rgba(255, 255, 255, 0) 70%); opacity: 0; will-change: transform, opacity; animation-name: xm-glint; animation-duration: 7s; animation-timing-function: ease-in-out; animation-iteration-count: infinite }
+@keyframes xm-glint { 0%, 82% { opacity: 0; transform: scale(0.4) } 88% { opacity: 1; transform: scale(1.5) rotate(45deg) } 94%, 100% { opacity: 0; transform: scale(0.4) } }
+.xm-still .xm-o, .xm-still .xm-glint, .xm-still .xm-core, .xm-orn.xm-still .xm-o, .xm-orn.xm-still .xm-glint { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .xm-o, .xm-glint, .xm-core { animation-name: none } }
+.xm-o i { position: absolute; left: 0; top: 0; width: 1px; margin-left: -0.5px; background: rgba(120, 130, 150, 0.55); display: block }
+.xm-o span { position: absolute; left: 0; display: block; line-height: 0 }
+.xm-o span img { position: absolute; left: -13px; top: -1px; width: 26px; height: 33px; max-width: none }
+
+/* The stage holds Santa, the visitors and their trails. */
+.xm-stage { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 261; overflow: visible }
+/* Santa, the sleigh and the team can be touched (only their painted shapes take the click; the rest of the stage lets it through). */
+.xm-stage .xm-touch { pointer-events: visiblePainted; cursor: pointer }
+
+.hm-xmas { margin: 4px 0 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #1f6b4d }
+.xm-dark .hm-xmas { color: #62dca0 }
+.xm-set-ctl { display: flex; align-items: center; gap: 10px }
+
+/* The gift box (clickable) and its small card. */
+.xm-gift { position: fixed; z-index: 262; pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer; transform-origin: 50% 100%; outline: none }
+.xm-gift:focus-visible { outline: 2px solid #1f6b4d; outline-offset: 4px; border-radius: 8px }
+.xm-gift svg { display: block; overflow: visible }
+/* Catching a present in the air (mod-xmas-gift.js, catchFx): the flying present takes clicks only while it is in the air, with a hit
+   circle larger than the picture; a box still falling into place gets a wider hit area too. The catch itself is Web Animations of
+   transform and opacity, so no transform or opacity is set here (an !important rule would override the animation). */
+.xm-stage .xm-catchable { pointer-events: all; cursor: pointer }
+.xm-catch-hit { fill: transparent }
+.xm-gift.xm-falling::before { content: ""; position: absolute; inset: -20px; border-radius: 50% }
+.xm-catch { position: fixed; z-index: 263; width: 0; height: 0; pointer-events: none }
+.xm-catch-gift { position: absolute; left: 0; top: 0; width: 62px; height: auto; max-width: none; will-change: transform, opacity }
+.xm-catch-ring { position: absolute; left: 0; top: 0; width: 66px; height: 66px; border-radius: 50%; border: 3px solid #f2c24f; box-shadow: 0 0 14px rgba(246, 207, 99, 0.55); will-change: transform, opacity }
+.xm-catch-spark { position: absolute; left: 0; top: 0; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #f6cf63 45%, rgba(246, 207, 99, 0) 72%); will-change: transform, opacity }
+.xm-gift-card { position: fixed; z-index: 263; pointer-events: none; padding: 9px 14px; border-radius: 12px; background: #fff; border: 1px solid #dfe5ee; font: 600 13px/18px system-ui, sans-serif; color: #1b2433; text-align: center }
+.xm-dark .xm-gift-card { background: #1f2531; border-color: #343c4c; color: #f3f6fb }
+.xm-grinch-item { position: fixed; z-index: 262; pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 0 }
+.xm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+/* Page decorations: lights along the top edge of the page, holly in its corners, a small tree in the bottom corner. */
+.xm-deco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2 }
+.xm-lights, .xm-holly, .xm-tree { position: absolute; pointer-events: none; overflow: visible }
+.xm-lights svg, .xm-tree g { overflow: visible }
+/* The glow of each light: a soft round halo in its colour. Halos sit in three groups (.xm-hg), each group one composited layer; the
+   bulbs never repaint and the engine changes only the groups' opacity, eight times a second, while the window can be seen. */
+.xm-hg { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; will-change: opacity; pointer-events: none; opacity: 0.55; animation-name: xm-breathe; animation-timing-function: ease-in-out; animation-iteration-count: infinite }
+/* A slow glow with a short bright twinkle near its top. */
+@keyframes xm-breathe { 0% { opacity: 0.16 } 40% { opacity: 0.6 } 47% { opacity: 1 } 53% { opacity: 0.64 } 100% { opacity: 0.16 } }
+.xm-halo { position: absolute; display: block; width: var(--s, 30px); height: var(--s, 30px); margin: calc(var(--s, 30px) / -2) 0 0 calc(var(--s, 30px) / -2); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 75%, transparent) 0%, color-mix(in srgb, var(--c) 30%, transparent) 38%, transparent 70%); pointer-events: none }
+.xm-dark .xm-halo { background: radial-gradient(circle, var(--c) 0%, color-mix(in srgb, var(--c) 40%, transparent) 40%, transparent 72%) }
+
+/* Decorations never cover what you work in: with the Spark panel docked at the side, the tree and its glow fade out of that corner. */
+.xm-tree, .xm-tree-glow, .xm-tree-warm, .xm-tree-shadow, .xm-tree-hit { transition: opacity 0.2s ease }
+.xm-docked .xm-tree, .xm-docked .xm-tree-glow, .xm-docked .xm-tree-warm, .xm-docked .xm-tree-shadow, .xm-docked .xm-tree-hit { opacity: 0; visibility: hidden; pointer-events: none }
+/* The tree stands in the scene: its weight on a soft shadow in the drift, the warm light of its bulbs on the page around it (breathing
+   on the compositor like the string lights), and a touch area the shape of the tree, so the page around it still takes clicks. */
+.xm-tree { transform-origin: 50% 96% }
+.xm-tree-warm { position: absolute; display: block; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 206, 130, 0.30), rgba(255, 190, 110, 0.12) 55%, rgba(255, 180, 100, 0) 100%); animation-name: xm-breathe; animation-duration: 5.2s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; will-change: opacity }
+.xm-tree-shadow { position: absolute; display: block; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(14, 24, 38, 0.32), rgba(14, 24, 38, 0.1) 60%, rgba(14, 24, 38, 0) 100%) }
+.xm-tree-hit { position: absolute; display: block; pointer-events: auto; cursor: pointer; clip-path: polygon(50% 2%, 90% 76%, 82% 98%, 18% 98%, 10% 76%) }
+.xm-still .xm-tree-warm { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .xm-tree-warm { animation-name: none } }
+
+/* Santa's custom interval in Settings: a small number field with its unit. */
+.xm-set-minutes { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600 }
+.xm-set-minutes input { width: 64px; height: 30px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--ui-line-strong, #d5d9e0); background: var(--ui-surface, #fff); font: inherit; text-align: end }

@@ -1,0 +1,19 @@
+/* Recently closed (mod-scratch-trash.js): a list of rows, each with its name, when it was closed and how long it stays, Restore and Delete. */
+.sb2-trash {width: 360px; padding: 6px; display: flex; flex-direction: column; max-height: var(--pmax, 420px)}
+.sb2-trash-head {display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 8px 8px}
+.sb2-trash-head b {font-size: 13.5px; font-weight: 700}
+.sb2-trash-head small {font-size: 12px; font-weight: 510; color: var(--secondary, #5b616c)}
+.sb2-trash-list {overflow-y: auto; min-height: 0}
+.sb2-trash-row {display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 8px}
+.sb2-trash-row:hover {background: color-mix(in oklch, var(--ink, #14161a) 5%, transparent)}
+.sb2-trash-text {display: flex; flex-direction: column; min-width: 0; flex: 1}
+.sb2-trash-text b {font-size: 13.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.sb2-trash-text small {font-size: 12px; font-weight: 510; color: var(--secondary, #5b616c)}
+.sb2-trash-snip {font-size: 12px; font-weight: 510; color: var(--secondary, #5b616c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px}
+.sb2-trash-restore {all: unset; box-sizing: border-box; flex: none; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--ui-line-strong, #d5d9e0); font-size: 12.5px; font-weight: 650; cursor: pointer; background: var(--ui-surface, #fff)}
+.sb2-trash-restore:hover {border-color: var(--ink, #14161a)}
+.sb2-trash-delete {all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; color: var(--secondary, #5b616c); cursor: pointer}
+.sb2-trash-delete:hover {color: var(--danger, #c4342d); background: color-mix(in oklch, var(--danger, #c4342d) 9%, transparent)}
+.sb2-trash-foot {display: flex; justify-content: flex-end; padding: 8px 8px 4px; border-top: 1px solid var(--ui-line, #e3e6eb); margin-top: 4px}
+.sb2-trash-empty {all: unset; cursor: pointer; font-size: 12.5px; font-weight: 650; color: var(--danger, #c4342d); padding: 4px 6px; border-radius: 6px}
+.sb2-trash-empty:hover {background: color-mix(in oklch, var(--danger, #c4342d) 9%, transparent)}

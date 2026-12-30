@@ -1,0 +1,11 @@
+const list = await (await fetch('http://127.0.0.1:'+(process.env.PORT||9333)+'/json')).json();
+const pg = list.find((p) => p.url.includes('index.html') && !p.url.includes('surface='));
+const ws = new WebSocket(pg.webSocketDebuggerUrl);
+let id = 0; const wait = {}; const errs = [];
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.method === 'Runtime.exceptionThrown') errs.push((d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text).slice(0, 300)); if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errs.push('console.error ' + JSON.stringify(d.params.args.map((a) => a.value || a.description)).slice(0, 300)); if (wait[d.id]) { wait[d.id](d); delete wait[d.id]; } };
+await new Promise((r) => (ws.onopen = r));
+const call = (method, params = {}) => new Promise((r) => { const i = ++id; wait[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+await call('Runtime.enable'); await call('Page.enable'); await call('Page.reload');
+await new Promise((r) => setTimeout(r, 9000));
+console.log('errors on load:', errs.length); console.log(errs.slice(0, 6).join('\n'));
+ws.close();

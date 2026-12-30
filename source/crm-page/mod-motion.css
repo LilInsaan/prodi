@@ -1,0 +1,20 @@
+/* Motion across the app (mod-motion.js): the docked Spark panel slides in from its side and back out, the page eases aside to make room,
+   and menus, popovers and dialogs open with a short fade and rise instead of appearing at once. Transform and opacity only, short,
+   and nothing moves when less motion is asked for. */
+@keyframes prodi-dock-in { from { transform: translate3d(28px, 0, 0); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes prodi-dock-out { from { transform: none; opacity: 1 } to { transform: translate3d(28px, 0, 0); opacity: 0 } }
+@keyframes prodi-dock-in-rtl { from { transform: translate3d(-28px, 0, 0); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes prodi-dock-out-rtl { from { transform: none; opacity: 1 } to { transform: translate3d(-28px, 0, 0); opacity: 0 } }
+@keyframes prodi-pop-in { from { transform: translate3d(0, 4px, 0) scale(0.98); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes prodi-dialog-in { from { transform: translate3d(0, 8px, 0) scale(0.97); opacity: 0 } to { transform: none; opacity: 1 } }
+.sp-dock.sp-dock {animation: prodi-dock-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both}
+.sp-dock.sp-dock.sp-leaving {animation: prodi-dock-out 0.2s cubic-bezier(0.4, 0, 1, 1) both; pointer-events: none}
+[dir="rtl"] .sp-dock.sp-dock {animation-name: prodi-dock-in-rtl}
+[dir="rtl"] .sp-dock.sp-dock.sp-leaving {animation-name: prodi-dock-out-rtl}
+.sheet-scroll.sheet-scroll {transition: padding-inline-end 0.24s cubic-bezier(0.2, 0.8, 0.2, 1)}
+.tp7-pop.tp7-pop, .sl-menu.sl-menu:not([hidden]), .sx-menu.sx-menu, .mp9-menu.mp9-menu {animation: prodi-pop-in 0.14s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top left}
+.overlay > .dialog.dialog {animation: prodi-dialog-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both}
+@media (prefers-reduced-motion: reduce) {
+  .sp-dock.sp-dock, .sp-dock.sp-dock.sp-leaving, .tp7-pop.tp7-pop, .sl-menu.sl-menu, .sx-menu.sx-menu, .mp9-menu.mp9-menu, .overlay > .dialog.dialog {animation: none}
+  .sheet-scroll.sheet-scroll {transition: none}
+}

@@ -1,0 +1,7 @@
+{
+  "name": "prodi-desktop-build",
+  "private": true,
+  "description": "Packs ../app for Windows and Linux.",
+  "scripts": { "dist": "electron-builder --config electron-builder.cjs --win nsis --linux AppImage tar.gz --x64 --publish never" },
+  "devDependencies": { "electron-builder": "26.18.0" }
+}

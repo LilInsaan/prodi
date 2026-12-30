@@ -1,0 +1,7 @@
+/* Seasonal touches in Settings, Preferences (mod-xmas-settings.js): one block whose title is the umbrella, with a section for each
+   occasion (Christmas, Countdown) under it. The umbrella title is a step larger, the occasion titles a step smaller, so the two levels
+   read apart without a card inside a card. */
+.sx-win .sx-block.sx-seasonal.sx-seasonal > .sx-section-title.sx-section-title { font-size: 16px; line-height: 22px; font-weight: 700; margin-bottom: 4px }
+.sx-win .sx-block.sx-seasonal.sx-seasonal > .sx-section-hint.sx-section-hint { margin: 0 0 14px }
+.sx-win .sx-block.sx-seasonal.sx-seasonal .sx-section .sx-section-title.sx-section-title { font-size: 13px; line-height: 18px; font-weight: 650 }
+.sx-win .sx-block.sx-seasonal.sx-seasonal .sx-section .sx-section-head.sx-section-head { margin-bottom: 6px; min-height: 18px }

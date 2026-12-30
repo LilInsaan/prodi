@@ -1,0 +1,9 @@
+/* Tabs that drag like Chrome's (mod-tabdrag.js): the lifted tab rides above its neighbours with a soft shadow, the others slide aside. */
+.prodi-tab-slide {transition: transform 0.16s cubic-bezier(0.2, 0.7, 0.2, 1)}
+.prodi-tab-lifted {position: relative; z-index: 5; cursor: grabbing; transition: none; box-shadow: 0 6px 16px -6px rgba(15, 18, 28, 0.35), 0 0 0 1px var(--ui-line-strong, #d5d9e0)}
+.prodi-tab-lifted.prodi-tab-settle {transition: transform 0.15s cubic-bezier(0.2, 0.7, 0.2, 1)}
+.prodi-tab-dragging, .prodi-tab-dragging * {cursor: grabbing; user-select: none}
+/* A group moving as one: its label and tabs ride together, with one shadow on the label only. */
+.prodi-tab-lifted.prodi-tab-unit {box-shadow: none}
+.sb2-group.prodi-tab-lifted.prodi-tab-unit {box-shadow: none}
+.sb2-group.prodi-tab-lifted .sb2-group-chip {box-shadow: 0 6px 16px -6px rgba(15, 18, 28, 0.45)}

@@ -1,0 +1,115 @@
+name: Release
+
+# Push a tag such as v1.0.0 (the number must equal "version" in source/app/package.json).
+# Builds an Apple silicon Prodi.app with no Apple Developer identity (ad hoc signed, not notarized)
+# and attaches Prodi-<version>-arm64.zip and its SHA-256 file to a GitHub Release.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tag must match the app version
+        run: |
+          VER=$(node -p "require('./source/app/package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$VER" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match source/app/package.json version $VER"
+            exit 1
+          fi
+          echo "VER=$VER" >> "$GITHUB_ENV"
+
+      - name: Sync copies match multiuser/
+        run: node tools/check-sync-copies.mjs
+
+      - name: The committed page is the built page
+        run: |
+          python3 source/crm-page/inject.py
+          node source/csp.cjs source/app/app/index.html
+          git diff --exit-code --stat source/app/app/index.html
+          out=$(node --experimental-vm-modules "test scripts/checkjs.cjs" source/app/app/index.html 2>/dev/null)
+          echo "$out"
+          echo "$out" | grep -Eq '^checked [0-9]+ bad 0$'
+
+      - name: Build Prodi.app (ad hoc signed)
+        run: source/pack-ci.sh
+
+      - name: Zip and checksum
+        run: |
+          ZIP="Prodi-$VER-arm64.zip"
+          ditto -c -k --keepParent source/dist/Prodi.app "$ZIP"
+          shasum -a 256 "$ZIP" > "$ZIP.sha256"
+          cat "$ZIP.sha256"
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+
+      - name: Check that the zip unpacks to a valid app
+        run: |
+          mkdir "$RUNNER_TEMP/verify"
+          ditto -x -k "$ZIP" "$RUNNER_TEMP/verify"
+          codesign --verify --deep --strict "$RUNNER_TEMP/verify/Prodi.app"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$RUNNER_TEMP/verify/Prodi.app/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$RUNNER_TEMP/verify/Prodi.app/Contents/Info.plist"
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          The Mac build is for Apple silicon. It is ad hoc signed and not notarized, so macOS asks you to confirm the first time.
+          The Windows installer is not signed: in SmartScreen choose More info, then Run anyway.
+          Unzip, drag Prodi.app to Applications, then right-click it and choose Open (or run `xattr -cr /Applications/Prodi.app`).
+          Check the download with the `.sha256` file: `shasum -a 256 -c Prodi-<version>-arm64.zip.sha256`.
+
+          Made with ❤️ by [Adam AlMajd](https://www.linkedin.com/in/adamsliprofile/) · Part of Lil Insaan Initiative
+          NOTES
+          FLAGS=""
+          case "$GITHUB_REF_NAME" in *-*) FLAGS="--prerelease";; esac
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$ZIP" "$ZIP.sha256" --clobber
+          else
+            # shellcheck disable=SC2086
+            gh release create "$GITHUB_REF_NAME" "$ZIP" "$ZIP.sha256" \
+              --title "Prodi $VER" --notes-file "$RUNNER_TEMP/notes.md" --generate-notes --verify-tag $FLAGS
+          fi
+
+  desktop:
+    name: Windows and Linux packages
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pack
+        working-directory: source/desktop
+        run: |
+          npm ci --no-audit --no-fund
+          npm run dist
+      - name: Checksums and upload
+        working-directory: source/dist-desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for f in Prodi-Setup-*.exe Prodi-*.AppImage Prodi-*.tar.gz; do sha256sum "$f" > "$f.sha256"; done
+          gh release upload "$GITHUB_REF_NAME" Prodi-Setup-*.exe* Prodi-*.AppImage* Prodi-*.tar.gz* --clobber

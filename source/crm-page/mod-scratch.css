@@ -1,0 +1,23 @@
+/* Scratchbook and note editors: drag handle, drop line, one-item preview. */
+.sb-grip {position: fixed; z-index: 2147483000; width: 20px; height: 22px; padding: 0; margin: 0; border: 0; border-radius: 6px; background: transparent; color: color-mix(in oklch, var(--ink) 45%, transparent); fill: currentColor; display: grid; place-items: center; cursor: grab; opacity: 0; pointer-events: none; touch-action: none; transition: opacity 0.12s; -webkit-app-region: no-drag}
+.sb-grip.on {opacity: 1; pointer-events: auto}
+.sb-grip.on:hover {background: var(--ui-hover); color: var(--ink)}
+.sb-grip.on.dragging {opacity: 0}
+.sb-line {position: fixed; z-index: 2147483000; height: 3px; border-radius: 3px; background: var(--accent); pointer-events: none; opacity: 0}
+.sb-line.on {opacity: 1}
+.sb-dim {position: fixed; z-index: 2147482990; border-radius: 6px; background: color-mix(in oklch, var(--accent) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 30%, transparent); pointer-events: none; opacity: 0}
+.sb-dim.on {opacity: 1}
+.sb-ghost {position: fixed; z-index: 2147482995; overflow: hidden; box-sizing: border-box; border-radius: 8px; background: var(--ui-bg, #fff); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 0 0 1px color-mix(in oklch, var(--ink) 14%, transparent); pointer-events: none; opacity: 0; will-change: transform}
+.sb-ghost.on {opacity: 0.94}
+.sb-ghost .sb-ghost-body {pointer-events: none}
+/* Room below the last line: a Scratchbook page scrolls on until its last line sits at eye level, not on the window's bottom edge
+   (where the snow drifts). The editor's box is shorter than its text (the text overflows it), so padding on the box or the scroller
+   would land in the middle of the page; the room is a spacer after the last line instead. Clicking it continues at the end
+   (mod-scratch.js). */
+.sb2-sheet .scratch-sheet .ProseMirror::after {content: ""; display: block; height: 32vh; pointer-events: none}
+/* The Scratchbook's name, its page tabs and the text toolbar are fixed: only the text scrolls (the editor body is the scroller, mod-fixedtop.css). */
+/* The tab strip scrolls sideways, which clips anything drawn outside it: room on every side for the active tab's outline and shadow. */
+.sb2-sheet .sb2-tabs.sb2-tabs {padding: 4px 6px 6px; margin: -4px -6px -6px}
+
+/* Scratchbook scrolls up and down only: nothing in it may push it sideways. */
+.sheet-scroll.scratch-sheet { overflow-x: hidden; overscroll-behavior-x: none }

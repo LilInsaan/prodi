@@ -1,0 +1,130 @@
+{
+  "ignorePaths": [],
+  "emailDomains": [
+    "example.com",
+    "example.org",
+    "example.net",
+    "anthropic.com",
+    "users.noreply.github.com"
+  ],
+  "emails": [
+    "noreply@github.com"
+  ],
+  "denyWordHashes": [],
+  "entries": [
+    {
+      "rule": "phone-number",
+      "path": "test scripts/**",
+      "contains": "+971 50 111 2222",
+      "reason": "Made-up number in a test script"
+    },
+    {
+      "rule": "phone-number",
+      "path": "test scripts/**",
+      "contains": "+971 50 123 4567",
+      "reason": "Made-up number in a test script"
+    },
+    {
+      "rule": "phone-number",
+      "path": "test scripts/**",
+      "contains": "+971 50 222 3333",
+      "reason": "Made-up number in a test script"
+    },
+    {
+      "rule": "email-address",
+      "path": "source/crm-page/mod-sync.js",
+      "contains": "name@company.com",
+      "reason": "Placeholder text in the sign-in email field"
+    },
+    {
+      "rule": "email-address",
+      "path": "**/index.html",
+      "contains": "name@company.com",
+      "reason": "Placeholder text in the sign-in email field (built copy of mod-sync.js)"
+    },
+    {
+      "rule": "email-address",
+      "path": "source/tools/package-lock.json",
+      "contains": "i@izs.me",
+      "reason": "Maintainer contact printed in an npm deprecation message of a third-party package"
+    },
+    {
+      "rule": "phone-number",
+      "path": "**/index.html",
+      "contains": "+971 50 123 4567",
+      "reason": "Made-up number in a code comment explaining the phone field"
+    },
+    {
+      "rule": "phone-number",
+      "path": "source/crm-page/crm-data.js",
+      "contains": "+971 50 123 4567",
+      "reason": "Made-up number in a code comment"
+    },
+    {
+      "rule": "phone-number",
+      "path": "source/crm-page/crm-fields.js",
+      "contains": "+971 50 123 4567",
+      "reason": "Made-up number in a code comment"
+    },
+    {
+      "rule": "high-entropy-string",
+      "path": "source/fuses.cjs",
+      "reason": "Public Electron fuse sentinel constant, the same in every Electron app"
+    },
+    {
+      "rule": "high-entropy-string",
+      "path": "source/pack-ci-shell.py",
+      "reason": "Public Electron fuse sentinel constant, the same in every Electron app"
+    },
+    {
+      "rule": "secret-assignment",
+      "path": "multiuser/*/test/*.cjs",
+      "reason": "Made-up passwords in server and client tests, used against a throwaway server"
+    },
+    {
+      "rule": "debug-log-secret",
+      "path": "tools/scan-secrets.mjs",
+      "reason": "The scanner prints the word secrets in its own result line"
+    },
+    {
+      "rule": "linkedin-profile",
+      "path": "**",
+      "contains": "adamsliprofile",
+      "reason": "The owner's own public LinkedIn page, public on purpose"
+    },
+    {
+      "rule": "phone-number",
+      "path": "test scripts/**",
+      "contains": "+61 2 5550 0100",
+      "reason": "Made-up number in a test script"
+    },
+    {
+      "rule": "phone-number",
+      "path": "test scripts/**",
+      "contains": "+61 400 000 000",
+      "reason": "Made-up number in a test script"
+    },
+    {
+      "rule": "linkedin-profile",
+      "path": "test scripts/**",
+      "contains": "example-person",
+      "reason": "Made-up profile used in a test script"
+    },
+    {
+      "rule": "email-address",
+      "path": "source/desktop/package-lock.json",
+      "reason": "Public contact line of an npm package author, copied by npm into the lock file"
+    },
+    {
+      "rule": "email-address",
+      "path": "**/THIRD-PARTY-NOTICES.md",
+      "contains": "marijn@haverbeke.berlin",
+      "reason": "Public copyright line of the CodeMirror/ProseMirror author, required by the MIT notice"
+    },
+    {
+      "rule": "linkedin-profile",
+      "path": "test scripts/crm-data.test.cjs",
+      "reason": "Made-up profiles (Ann Lee, Cy) used to test CSV import"
+    }
+  ]
+}

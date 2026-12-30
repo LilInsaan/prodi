@@ -1,0 +1,10 @@
+import { ev, shot, close, sleep, send } from './drive.mjs';
+import { openRecord } from './nav.mjs';
+await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await ev(`(async()=>{const d=await window.prodiBridge.load();const doc=d.document||d;doc.settings.language='en';await window.prodiBridge.save(doc)})()`);
+await send('Page.reload'); await sleep(4000);
+await ev(`[...document.querySelectorAll('.rail-item')].find(b=>/CRM/.test(b.getAttribute('aria-label')||''))?.click()`); await sleep(900);
+await ev(`[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Overview')?.click()`); await sleep(900);
+await shot('ov1.png');
+await ev(`document.querySelector('.crm-pf-spark')?.click()`); await sleep(900); await shot('ov-spark.png');
+close();

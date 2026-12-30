@@ -1,0 +1,63 @@
+# Prodi team server: the server, automatic HTTPS (Caddy) and scheduled backups.
+#   cp env.example .env     then edit .env (see DEPLOY.md)
+#   docker compose up -d
+# Only Caddy publishes ports (80 and 443). The server itself is reachable only inside the compose network.
+services:
+  prodi:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      HOST: 0.0.0.0
+      PORT: "8080"
+      TRUST_PROXY: "1"
+      PUBLIC_URL: "https://${PUBLIC_HOST}"
+    volumes:
+      - prodi-data:/data
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - prodi
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # A consistent copy of the database and the attachment files every BACKUP_EVERY_HOURS (default 24), newest BACKUP_KEEP kept (default 14).
+  backup:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    user: root
+    entrypoint: ["node", "/deploy/backup.cjs"]
+    command: ["loop"]
+    environment:
+      DATA_DIR: /data
+      BACKUP_DIR: /backups
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+      BACKUP_EVERY_HOURS: ${BACKUP_EVERY_HOURS:-24}
+    volumes:
+      - prodi-data:/data
+      - ${BACKUP_PATH:-./backups}:/backups
+      - ./backup.cjs:/deploy/backup.cjs:ro
+    healthcheck:
+      disable: true
+
+volumes:
+  prodi-data:
+  caddy-data:
+  caddy-config:

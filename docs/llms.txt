@@ -1,0 +1,24 @@
+# Prodi
+
+> Prodi is a free, open-source (MIT), local-first task manager for macOS, Windows and Linux. It combines tasks, notes, a focus timer, a light CRM and an optional AI assistant. Made with ❤️ by [Adam AlMajd](https://www.linkedin.com/in/adamsliprofile/), part of Lil Insaan Initiative.
+
+## Facts
+
+- Version 1.0.0. The Mac version needs Apple silicon (M1 or newer) and macOS 13 or later. Windows 10/11 and Linux (64-bit) versions are early and have not been tested on real computers.
+- Tasks: Today, Scheduled and Upcoming; list, board and calendar views; repeats, priorities, tags, steps, attachments.
+- Scratchbook: notes in tabs, with checklists, files and slash commands.
+- Focus timer tied to tasks, statistics, rewards, and a CRM with contacts, companies, deals and follow-ups.
+- Spark, the AI assistant, is optional, runs only when opened and needs the user's own API key.
+- Languages: English, Arabic (right to left), Spanish, Turkish.
+- Data is stored on the user's computer with daily backups. No account is needed.
+- Optional team sharing through a self-hosted server.
+- Not signed with a paid developer certificate, so the operating system warns on first launch.
+- Built by a ClickUp power user as a personal alternative. Not affiliated with ClickUp and not a full replacement for large teams.
+
+## Links
+
+- [Website and downloads](https://adamalmajd.github.io/prodi/)
+- [Source code and documentation](https://github.com/AdamAlMajd/prodi)
+- [Latest release](https://github.com/AdamAlMajd/prodi/releases/latest)
+- [Team server setup](https://github.com/AdamAlMajd/prodi/blob/main/multiuser/deploy/DEPLOY.md)
+- [Author](https://www.linkedin.com/in/adamsliprofile/)

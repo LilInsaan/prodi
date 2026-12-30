@@ -1,0 +1,33 @@
+// The countdown under the greeting: shown all year and with Christmas mode off, it follows the next occasion that is turned on, and the
+// Countdown section in Settings turns the line or any occasion off at once. Ends ALL OK.
+import { ev, send, close, sleep } from './drive.mjs';
+let bad = 0; const check = (n, ok, got) => { console.log((ok ? 'ok   ' : 'FAIL ') + n + (ok ? '' : '  got: ' + JSON.stringify(got))); if (!ok) bad++; };
+await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+const rail = (name) => ev(`(()=>{const e=[...document.querySelectorAll('nav.rail button, nav.rail a')].find(n=>(n.getAttribute('aria-label')||'')===${JSON.stringify(name)});e&&e.click();return !!e})()`);
+const line = () => ev(`(document.querySelector('.hm-occasion')||{}).textContent||null`);
+const settingsRow = (text) => `[...document.querySelectorAll('.sx-row, [class*=sx-row]')].find(r=>r.textContent.includes(${JSON.stringify(text)})&&r.querySelector('[role=switch], input[type=checkbox], button'))`;
+const toggle = (text) => ev(`(()=>{const row=${settingsRow(text)};const s=row&&row.querySelector('[role=switch], input[type=checkbox]');if(!s)return 'none';s.click();return 'ok'})()`);
+const segClick = (text, label) => ev(`(()=>{const row=[...document.querySelectorAll('.sx-row, [class*=sx-row]')].find(r=>r.textContent.includes(${JSON.stringify(text)}));const b=row&&[...row.querySelectorAll('[role=radio], button')].find(e=>e.textContent.trim()===${JSON.stringify(label)});if(!b)return 'none';b.click();return 'ok'})()`);
+const openPrefs = async () => { await ev(`(()=>{const b=document.querySelector('button[aria-label="Settings"]');b&&b.click();return 1})()`); await sleep(1000); await ev(`(()=>{const b=[...document.querySelectorAll('button, [role=tab], a')].find(e=>/^Preferences$/.test(e.textContent.trim()));b&&b.click();return 1})()`); await sleep(800); };
+const closePrefs = async () => { await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await sleep(600); await rail('Home'); await sleep(900); };
+await rail('Home'); await sleep(1200);
+const first = await line();
+check('a countdown under the greeting', /days to |tomorrow|today|Merry|Happy|Eid/.test(first || ''), first);
+await openPrefs();
+console.log('christmas off', await segClick('Automatic runs from 1 December', 'Off')); await sleep(500);
+check('the Countdown section is there with Christmas mode off', await ev(`!!${settingsRow('Countdown on Home')} && !!${settingsRow('Eid al-Fitr')}`), null);
+await closePrefs();
+check('with Christmas mode off the countdown still shows', (await line()) === first, await line());
+await openPrefs();
+console.log('christmas occasion off', await ev(`(()=>{const s=document.querySelector('[data-sx="countdown-christmas"] [role=switch]');if(!s)return 'none';s.click();return 'ok'})()`)); await sleep(500);
+await closePrefs();
+const next = await line();
+check('Christmas turned off: it counts to the next occasion', next && next !== first && !/Christmas/.test(next), next);
+await openPrefs();
+console.log('line off', await toggle('Countdown on Home')); await sleep(400);
+await closePrefs();
+check('the whole line can be turned off', (await line()) === null, await line());
+const saved = await ev(`(async()=>{await new Promise(r=>setTimeout(r,1300));const d=await prodiBridge.load();return JSON.stringify((d.document||d).settings.countdown36||null)})()`);
+check('saved', /"on":false/.test(saved) && /"christmas":false/.test(saved), saved);
+console.log(bad ? 'FAILED ' + bad : 'ALL OK');
+close();

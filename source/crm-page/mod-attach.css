@@ -1,0 +1,89 @@
+/* Attachments (mod-attach.js): no card around them, a wrapping strip of small tiles, actions on hover or focus. */
+.att40-head { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; min-height: 28px; }
+.att40-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+.att40-count { font-size: 12.5px; font-weight: 600; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.att40-all { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--secondary); cursor: pointer; white-space: nowrap; }
+.att40-all:hover { background: var(--ui-hover); color: var(--ink); }
+.att40-all:focus-visible { outline: 2px solid var(--accent, #3D9BE0); outline-offset: 1px; }
+
+/* On a Scratchbook page: a quiet label under the text, no frame. */
+/* Lined up with the page's text column (the same width rule as .rich-editor.page .rich-content). */
+.att40.att40-page { box-sizing: border-box; width: 100%; max-width: calc(880px * (0.4 + 0.6 * var(--lay-grow, 1))); margin: 22px auto 8px; padding: 0 2px; border: 0; background: none; }
+.att40.att40-page .att40-head { margin-bottom: 8px; }
+.att40.att40-page .att40-head h3 { font-size: 13px; font-weight: 650; color: var(--secondary); }
+
+.att40-tiles { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 8px; min-width: 0; }
+/* In comments and the comment box, under the text. */
+.att40-tiles:not(.att40 .att40-tiles) { margin-top: 12px; }
+.att40-tile { position: relative; flex: 0 1 auto; min-width: 0; }
+.att40-open { all: unset; box-sizing: border-box; position: relative; cursor: pointer; display: flex; align-items: center; }
+.att40-open:focus-visible { outline: 2px solid var(--accent, #3D9BE0); outline-offset: 2px; }
+
+/* Pictures: a small rounded thumbnail with a thin outline drawn over the picture. */
+.att40-image .att40-open { width: 96px; height: 72px; border-radius: 8px; overflow: hidden; justify-content: center; background: var(--fill-soft); }
+.att40-image .att40-open img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.att40-image .att40-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, 0.13); pointer-events: none; }
+
+/* Other files: a chip with the type, the name and the size. */
+.att40-file .att40-open { gap: 10px; height: 48px; max-width: 260px; padding: 0 14px 0 8px; border-radius: 10px; background: var(--ui-surface); box-shadow: inset 0 0 0 1px var(--ui-line); }
+.att40-file .att40-open:hover { box-shadow: inset 0 0 0 1px rgba(16, 24, 40, 0.24); }
+.att40-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.att40-text b { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; text-align: match-parent; }
+/* A name keeps its own direction (the ellipsis falls at its end) but lines up with the page's side. */
+.att40-text small { font-size: 11.5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.att40-type { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; font-size: 9.5px; font-weight: 750; letter-spacing: 0.02em; color: var(--secondary); background: var(--fill-soft); }
+.att40-type.tone-red { color: #C0362F; background: rgba(214, 64, 56, 0.1); }
+.att40-type.tone-blue { color: #2A62C4; background: rgba(42, 98, 196, 0.1); }
+.att40-type.tone-green { color: #1F7D4B; background: rgba(31, 125, 75, 0.1); }
+.att40-type.tone-orange { color: #BF5518; background: rgba(214, 106, 36, 0.11); }
+.att40-type.tone-amber { color: #946200; background: rgba(196, 140, 16, 0.14); }
+.att40-type.tone-violet { color: #6447C0; background: rgba(100, 71, 192, 0.1); }
+
+/* Actions: a small floating group at the tile's top end corner, shown on hover or keyboard focus. */
+.att40-acts { position: absolute; top: -11px; inset-inline-end: -6px; z-index: 3; display: flex; gap: 1px; padding: 2px; border-radius: 9px; background: var(--ui-surface); box-shadow: 0 0 0 1px var(--ui-line), 0 4px 12px rgba(16, 24, 40, 0.12); opacity: 0; transform: translateY(3px) scale(0.96); pointer-events: none; transition: opacity 0.12s ease, transform 0.12s ease; }
+/* Pictures keep it inside their top corner; chips carry it just above, clear of the name. */
+.att40-image .att40-acts { top: 5px; inset-inline-end: 5px; }
+.att40-file .att40-acts { top: -22px; }
+.att40-tile:hover .att40-acts, .att40-tile:focus-within .att40-acts { opacity: 1; transform: none; pointer-events: auto; }
+.att40-act { all: unset; box-sizing: border-box; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; color: var(--secondary); cursor: pointer; }
+.att40-act:hover { background: var(--ui-hover); color: var(--ink); }
+.att40-act.danger:hover { color: #C93A3A; }
+.att40-act:focus-visible { outline: 2px solid var(--accent, #3D9BE0); outline-offset: -1px; }
+
+/* Files in transit (team uploads and downloads): a thin bar, a short status word, Retry and Cancel as quiet links. */
+.att40-file { display: flex; align-items: center; gap: 4px; }
+.att40-bar { position: absolute; inset-inline: 0; bottom: 0; height: 3px; overflow: hidden; background: rgba(16, 24, 40, 0.1); pointer-events: none; }
+.att40-bar i { display: block; height: 100%; background: var(--accent, #3D9BE0); transition: inline-size 0.25s linear; }
+.att40-file .att40-open { overflow: hidden; }
+.att40-state { display: inline-flex; align-items: center; gap: 4px; }
+.att40-cloudic { flex: none; color: var(--secondary); }
+.att40-failed .att40-state, .att40-dlfailed .att40-state { color: #C93A3A; }
+.att40-waiting .att40-type, .att40-cloud .att40-type { opacity: 0.75; }
+.att40-file.att40-cloud .att40-open, .att40-file.att40-waiting .att40-open { box-shadow: inset 0 0 0 1px var(--ui-line); }
+.att40-file.att40-failed .att40-open, .att40-file.att40-dlfailed .att40-open { box-shadow: inset 0 0 0 1px rgba(201, 58, 58, 0.5); }
+.att40-fix { all: unset; box-sizing: border-box; flex: none; cursor: pointer; font-size: 12.5px; font-weight: 650; color: var(--accent, #3D9BE0); padding: 4px 6px; border-radius: 6px; white-space: nowrap; }
+.att40-fix:hover { background: var(--ui-hover); }
+.att40-fix:focus-visible { outline: 2px solid var(--accent, #3D9BE0); outline-offset: 1px; }
+.att40-failed .att40-fix { color: #C93A3A; }
+/* Pictures: the status is a strip over the foot of the thumbnail; Retry and Cancel sit under it. */
+.att40-image .att40-open .att40-cloudic { position: absolute; inset-inline-end: 5px; top: 5px; }
+.att40-note { position: absolute; inset-inline: 0; bottom: 3px; padding: 2px 6px; font-size: 10.5px; font-weight: 650; line-height: 1.3; text-align: start; color: var(--ink); background: rgba(255, 255, 255, 0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.att40-image.att40-failed .att40-note, .att40-image.att40-dlfailed .att40-note { color: #C93A3A; }
+.att40-image .att40-fix-image { position: absolute; inset-inline-start: 0; top: calc(100% + 1px); padding: 1px 4px; font-size: 12px; }
+
+/* Dark theme (theme-dark sits on body, so it is matched with :is) */
+.att40-image:is(.theme-dark *) .att40-open::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.att40-file:is(.theme-dark *) .att40-open:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24); }
+.att40-bar:is(.theme-dark *) { background: rgba(255, 255, 255, 0.14); }
+.att40-note:is(.theme-dark *) { background: rgba(24, 27, 33, 0.88); }
+.att40-failed:is(.theme-dark *) .att40-state, .att40-dlfailed:is(.theme-dark *) .att40-state, .att40-failed:is(.theme-dark *) .att40-fix { color: #FF8A80; }
+.att40-acts:is(.theme-dark *) { box-shadow: 0 0 0 1px var(--ui-line), 0 4px 14px rgba(0, 0, 0, 0.45); }
+.att40-type.tone-red:is(.theme-dark *) { color: #FF8A80; background: rgba(255, 110, 100, 0.14); }
+.att40-type.tone-blue:is(.theme-dark *) { color: #8DB4FF; background: rgba(120, 160, 255, 0.14); }
+.att40-type.tone-green:is(.theme-dark *) { color: #7ED6A2; background: rgba(90, 200, 140, 0.14); }
+.att40-type.tone-orange:is(.theme-dark *) { color: #FFAA70; background: rgba(255, 150, 80, 0.14); }
+.att40-type.tone-amber:is(.theme-dark *) { color: #F2C55C; background: rgba(240, 190, 70, 0.14); }
+.att40-type.tone-violet:is(.theme-dark *) { color: #B9A4FF; background: rgba(170, 140, 255, 0.15); }
+.att40-act.danger:is(.theme-dark *):hover { color: #FF8A80; }
+
+@media (prefers-reduced-motion: reduce) { .att40-acts, .att40-bar i { transition: none; } }

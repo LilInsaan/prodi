@@ -1,0 +1,130 @@
+/* The main color everywhere (values from mod-zmaincolor.js): every filled button, chosen chip and bar, in both themes, and one shade at the
+   top of every page and of Settings. Christmas and birthdays keep their lights and snow but no longer repaint the page. The games are left alone.
+   Everything here reads --btn; the dark theme swaps in its own version for the whole page. */
+.theme-dark > * {--btn: var(--btn-d); --btn-ink: var(--btn-d-ink); --look: var(--btn-d); --look-deep: var(--btn-d)}
+
+/* Filled buttons and chosen chips keep their shapes. The hairline keeps a white button visible on white. */
+.dark-button:not(:disabled):not(#r),
+.prodi-layout-done:not(:disabled):not(#r),
+.wrap-button:not(:disabled):not(#r),
+.hm-wrap:not(:disabled):not(#r),
+.prodi-break-chip.selected:not(:disabled):not(#r),
+.tb-pill.on:not(:disabled):not(#r),
+.ps-chip.on:not(:disabled):not(#r),
+.pf7-button.on:not(:disabled):not(#r),
+.completed-toggle.on:not(:disabled):not(#r),
+.customize-nav-item.selected:not(:disabled):not(#r),
+.tp7-play.on:not(:disabled):not(#r),
+.ta7-send:not(:disabled):not(#r),
+.cr7-create:not(:disabled):not(#r),
+.cm7-send:not(:disabled):not(#r),
+.assistant-send:not(:disabled):not(#r),
+.wg7-timer.on:not(:disabled):not(#r),
+.rp9-btn:not(:disabled):not(#r),
+.mm9-btn:not(:disabled):not(#r),
+.pk8-buy:not(:disabled):not(#r),
+.vn-btn.dark:not(:disabled):not(#r),
+.s31-rem-time.on:not(:disabled):not(#r),
+.s31-colmenu-box.on:not(:disabled):not(#r),
+.s32-xmas-btn.primary:not(:disabled):not(#r),
+.fx-seg-item.on:not(:disabled):not(#r) {background: var(--btn); color: var(--btn-ink); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12)}
+.dark-button:not(:disabled):not(#r) .pi,
+.prodi-layout-done:not(:disabled):not(#r) .pi,
+.wrap-button:not(:disabled):not(#r) .pi,
+.hm-wrap:not(:disabled):not(#r) .pi,
+.prodi-break-chip.selected:not(:disabled):not(#r) .pi,
+.tb-pill.on:not(:disabled):not(#r) .pi,
+.ps-chip.on:not(:disabled):not(#r) .pi,
+.pf7-button.on:not(:disabled):not(#r) .pi,
+.completed-toggle.on:not(:disabled):not(#r) .pi,
+.customize-nav-item.selected:not(:disabled):not(#r) .pi,
+.tp7-play.on:not(:disabled):not(#r) .pi,
+.ta7-send:not(:disabled):not(#r) .pi,
+.cr7-create:not(:disabled):not(#r) .pi,
+.cm7-send:not(:disabled):not(#r) .pi,
+.assistant-send:not(:disabled):not(#r) .pi,
+.wg7-timer.on:not(:disabled):not(#r) .pi,
+.rp9-btn:not(:disabled):not(#r) .pi,
+.mm9-btn:not(:disabled):not(#r) .pi,
+.pk8-buy:not(:disabled):not(#r) .pi,
+.vn-btn.dark:not(:disabled):not(#r) .pi,
+.s31-rem-time.on:not(:disabled):not(#r) .pi,
+.s31-colmenu-box.on:not(:disabled):not(#r) .pi,
+.s32-xmas-btn.primary:not(:disabled):not(#r) .pi,
+.fx-seg-item.on:not(:disabled):not(#r) .pi {color: var(--btn-ink)}
+.dark-button:not(:disabled):not(#r):hover,
+.prodi-layout-done:not(:disabled):not(#r):hover,
+.wrap-button:not(:disabled):not(#r):hover,
+.hm-wrap:not(:disabled):not(#r):hover,
+.prodi-break-chip.selected:not(:disabled):not(#r):hover,
+.tb-pill.on:not(:disabled):not(#r):hover,
+.ps-chip.on:not(:disabled):not(#r):hover,
+.pf7-button.on:not(:disabled):not(#r):hover,
+.completed-toggle.on:not(:disabled):not(#r):hover,
+.customize-nav-item.selected:not(:disabled):not(#r):hover,
+.tp7-play.on:not(:disabled):not(#r):hover,
+.ta7-send:not(:disabled):not(#r):hover,
+.cr7-create:not(:disabled):not(#r):hover,
+.cm7-send:not(:disabled):not(#r):hover,
+.assistant-send:not(:disabled):not(#r):hover,
+.wg7-timer.on:not(:disabled):not(#r):hover,
+.rp9-btn:not(:disabled):not(#r):hover,
+.mm9-btn:not(:disabled):not(#r):hover,
+.pk8-buy:not(:disabled):not(#r):hover,
+.vn-btn.dark:not(:disabled):not(#r):hover,
+.s31-rem-time.on:not(:disabled):not(#r):hover,
+.s31-colmenu-box.on:not(:disabled):not(#r):hover,
+.s32-xmas-btn.primary:not(:disabled):not(#r):hover,
+.fx-seg-item.on:not(:disabled):not(#r):hover {background: color-mix(in srgb, var(--btn) 88%, var(--btn-ink))}
+/* The dark theme's main buttons (the light ones are in mod-zprimary.css). */
+.theme-dark .primary-button:not(.q-claim):not(:disabled):not(#r),
+.theme-dark .tb-primary:not(:disabled):not(#r),
+.theme-dark .sx-btn.primary:not(:disabled):not(#r),
+.theme-dark .lb-button.primary:not(:disabled):not(#r),
+.theme-dark .prodi-checkin-button.primary:not(:disabled):not(#r),
+.theme-dark .fx-primary:not(:disabled):not(#r) {background: var(--btn); color: var(--btn-ink); border-color: transparent}
+.theme-dark .primary-button:not(.q-claim):not(:disabled):not(#r):hover,
+.theme-dark .tb-primary:not(:disabled):not(#r):hover,
+.theme-dark .sx-btn.primary:not(:disabled):not(#r):hover,
+.theme-dark .lb-button.primary:not(:disabled):not(#r):hover,
+.theme-dark .prodi-checkin-button.primary:not(:disabled):not(#r):hover,
+.theme-dark .fx-primary:not(:disabled):not(#r):hover {background: color-mix(in srgb, var(--btn) 88%, var(--btn-ink))}
+.theme-dark .layout > nav.rail .rail-item.s31-create:not(#r) {background: var(--btn); color: var(--btn-ink)}
+/* Bars, steps and counts. */
+.prodi-xp-pill:not(#r),
+.tv-strip-count:not(#r),
+.fx-step.done .fx-box:not(#r),
+.fx-steps-bar i:not(#r),
+.fx-dots i.on:not(#r),
+.sc-rank li i b:not(#r),
+.sc-hbars .sb-hbar b:not(#r),
+.mo-bar i:not(#r),
+.rp9-progress i:not(#r),
+.us9-track i:not(#r),
+.mm9-bar em.on:not(#r),
+.crm-pf-tab.on .crm-pf-count:not(#r),
+.sb2-tab.on .sb2-pin-letter:not(#r) {background: var(--btn); color: var(--btn-ink)}
+.theme-dark .sidebar .view-link:not(#r) .view-icon svg {color: var(--btn)}
+.theme-dark .sidebar .category-main:not([data-cat="overdue"]):not([data-cat="deadline"]):not([data-cat="high"]):not(#r) .category-icon svg {color: var(--btn)}
+.theme-dark .add-bar .add-circle:not(#r) {border-color: var(--btn)}
+.theme-dark .hm-occasion.hm-occasion:not(#r) {color: var(--btn)}
+.au31-card .au31-card-ico:not(#r) {background: color-mix(in srgb, var(--btn) 12%, transparent)}
+.au31-card .au31-card-ico:not(#r) .pi {color: var(--look)}
+/* The points card. */
+.rc31.rc31 .rc31-fill:not(#r) {stroke: var(--look)}
+.rc31.rc31 .rc31-stat:not(#r) {color: var(--look)}
+.rc31.rc31 .rc31-stat:not(#r) svg {color: var(--look)}
+.rc31.rc31 .rc31-bar i:not(#r) {background: var(--look)}
+.rc31.rc31 .rc31-day.today small:not(#r) {color: var(--look)}
+.rc31.rc31 .rc31-day.today .rc31-bar:not(#r) {box-shadow: 0 0 0 1.5px var(--look); outline: 0; border-color: var(--look)}
+.theme-dark .rc31.rc31:not(#r) {background: linear-gradient(165deg, var(--ui-surface) 30%, color-mix(in srgb, var(--btn) 12%, var(--ui-surface))); border-color: color-mix(in srgb, var(--btn) 32%, transparent)}
+.theme-dark .rc31.rc31 .rc31-track:not(#r) {stroke: color-mix(in srgb, var(--btn) 22%, transparent)}
+.theme-dark .rc31.rc31 .rc31-bar:not(#r) {background: color-mix(in srgb, var(--btn) 18%, transparent)}
+.theme-dark .rc31.rc31 .rc31-lvl:not(#r) {background: var(--btn); color: var(--btn-ink)}
+
+/* The shade. With a header picture the light theme shows the picture instead. */
+.layout > main.sheet:not(#r) {background: var(--ui-surface)}
+body.head-plain:not(.theme-dark) main.sheet.sheet.sheet:not(#r)::before {background: radial-gradient(46% 210px at 10% 0, color-mix(in srgb, var(--btn) 18%, transparent), transparent), radial-gradient(52% 190px at 88% 0, color-mix(in srgb, var(--btn) 10%, transparent), transparent); height: 230px; opacity: 1; filter: none; transform: none; animation: none; mask-image: none}
+body.head-plain:not(.theme-dark) .settings-window.sx-win.sx-win .sx-scroll.sx-scroll:not(#r)::before {content: ""; display: block; position: absolute; top: 0; left: 0; right: 0; pointer-events: none; background: radial-gradient(46% 210px at 10% 0, color-mix(in srgb, var(--btn) 18%, transparent), transparent), radial-gradient(52% 190px at 88% 0, color-mix(in srgb, var(--btn) 10%, transparent), transparent); height: 230px; opacity: 1; filter: none; transform: none; animation: none; mask-image: none}
+.theme-dark main.sheet.sheet.sheet:not(#r)::before {background: radial-gradient(46% 210px at 10% 0, color-mix(in srgb, var(--btn) 20%, transparent), transparent), radial-gradient(52% 190px at 88% 0, color-mix(in srgb, var(--btn) 11%, transparent), transparent); height: 230px; opacity: 1; filter: none; transform: none; animation: none; mask-image: none}
+.theme-dark .settings-window.sx-win.sx-win .sx-scroll.sx-scroll:not(#r)::before {content: ""; display: block; position: absolute; top: 0; left: 0; right: 0; pointer-events: none; background: radial-gradient(46% 210px at 10% 0, color-mix(in srgb, var(--btn) 20%, transparent), transparent), radial-gradient(52% 190px at 88% 0, color-mix(in srgb, var(--btn) 11%, transparent), transparent); height: 230px; opacity: 1; filter: none; transform: none; animation: none; mask-image: none}

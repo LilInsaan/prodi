@@ -1,0 +1,22 @@
+.tb-spark.on { background: var(--ui-hover); color: var(--ink) }
+/* The Spark panel takes 440px at the right. Home and Today use the room that is left, so a two column page becomes one column
+   (the agenda goes under the list) and Today's fixed agenda steps aside, instead of sitting under the panel or on top of it. */
+@media (max-width: 1540px) {
+  .hm-grid.hm-grid.hm-grid:is(.sp-docked *) { grid-template-columns: minmax(0, 1fr) }
+  .hm-agenda.hm-agenda:is(.sp-docked *) { position: static; max-height: 420px }
+}
+@media (max-width: 1900px) {
+  .layout > .s31-agenda:is(.sp-docked *) { display: none }
+  .layout:has(> .s31-agenda) > main.sheet:is(.sp-docked *) { padding-inline-end: 0 }
+}
+/* Narrow windows: Home is one column without the panel too (the older rule lost to a later two column rule). */
+@media (max-width: 1100px) {
+  .hm-grid.hm-grid.hm-grid { grid-template-columns: minmax(0, 1fr) }
+  .hm-agenda.hm-agenda { position: static; max-height: 420px }
+}
+/* Home and the calendar page keep their own side padding; with the panel open it has to leave the panel's room too. */
+.sheet-scroll.hm-scroll.hm-scroll:is(.sp-docked *), .sheet-scroll.cv-scroll.cv-scroll:is(.sp-docked *) { padding-inline-end: var(--sp-pad, 32px) }
+/* A small window has no room to share: the panel floats over the page there (the page keeps its normal width) and closes with the same button. */
+@media (max-width: 1280px) {
+  .sheet-scroll.sheet-scroll.sheet-scroll:is(.sp-docked *), .sheet-scroll.hm-scroll.hm-scroll.hm-scroll:is(.sp-docked *), .sheet-scroll.cv-scroll.cv-scroll.cv-scroll:is(.sp-docked *) { padding-inline-end: 32px }
+}

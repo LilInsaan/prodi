@@ -1,0 +1,39 @@
+Prodi.app/
+/Fonts/
+source/dist/
+source/dist-desktop/
+source/tools/node_modules/
+node_modules/
+__pycache__/
+.DS_Store
+.claude/
+multiuser/server/data/
+
+# Never commit personal data, secrets or app data (checked by tools/scan-secrets.mjs)
+Prodi data*.json
+prodi.json
+prodi.before-*.json
+secrets.json
+mcp-auth.json
+connector-token
+Backups/
+Attachments/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+*.mobileprovision
+data/
+.npmrc
+.netrc
+
+# Server deployment secrets and backups
+multiuser/deploy/.env
+multiuser/deploy/backups/
+.env

@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: No secrets or personal data (files and history)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Scan tracked files and git history
+        run: node tools/scan-secrets.mjs --history
+
+  node-tests:
+    name: Sync server and client tests (Node 24)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: App sync copies match multiuser/
+        run: node tools/check-sync-copies.mjs
+      - name: Server tests
+        working-directory: multiuser/server
+        run: npm test
+      - name: Client tests
+        working-directory: multiuser/client
+        run: npm test
+
+  page-and-main:
+    name: Built page and main process files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the page from crm-page/
+        run: |
+          python3 source/crm-page/inject.py
+          node source/csp.cjs source/app/app/index.html
+      - name: The committed page is the built page
+        run: |
+          if ! git diff --exit-code --stat source/app/app/index.html; then
+            echo "::error file=source/app/app/index.html::index.html differs from what inject.py and csp.cjs build. Run both and commit the result."
+            exit 1
+          fi
+      - name: Syntax check of the page scripts
+        run: |
+          out=$(node --experimental-vm-modules "test scripts/checkjs.cjs" source/app/app/index.html 2>/dev/null)
+          echo "$out"
+          echo "$out" | grep -Eq '^checked [0-9]+ bad 0$'
+      - name: Syntax check of the main process files listed in pack.sh
+        run: source/check-main.sh
+
+  pack-dry-run:
+    name: Packing script dry run (no Electron, no signing)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run pack-ci.sh with a stand-in shell
+        run: DRY_RUN=1 source/pack-ci.sh

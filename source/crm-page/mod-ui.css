@@ -1,0 +1,45 @@
+/* Small interface rules: the rewards ring, the points popup Undo, Scratchbook page tabs, menus above their click catchers. */
+
+/* Rewards card ring: sized by the number inside it (see prodiRingFit). */
+.rc31-ring {width: var(--rs, 48px); height: var(--rs, 48px)}
+.rc31-ring b {font-size: var(--rf, 14px); white-space: nowrap}
+
+/* The points popup's Undo. */
+.mm9-undo {flex: none}
+
+/* Scratchbook page tabs: a name is shown whole. The strip scrolls when the names are long. */
+.sb2-tab {max-width: none}
+.sb2-name {max-width: none; overflow: visible; text-overflow: clip}
+.sb2-input {min-width: 150px; max-width: 60vw}
+
+/* Menus that open with a click-catcher behind them sit above it (the catcher was raised to 1000, which left them under it and
+   made every item in them dead). */
+.tp7-catch.em7-catch + .tp7-pop {z-index: 1002}
+
+/* The streak flame burns all the time while the window is in use. Its old animations moved the SVG paths and a drop-shadow filter, which
+   repainted the card on every frame, so they stay off. Instead the three tongues (three stacked SVGs, each its own layer) sway on
+   transform-only animations and the embers and licks rise and fade on transform and opacity: all of it runs on the compositor, with no
+   script and no paint. The durations are set here (the old blanket "animation: none" rule outranks inline durations). It pauses while
+   the window is not focused or is hidden (#root.prodi-still, mod-ui.js), and does not move at all when less motion is asked for. Under
+   the pointer the flame flares up a little. */
+.fl32.fl32, .fl32.fl32 *, .fl32.fl32::before, .fl32.fl32::after, .fl32.fl32 *::before, .fl32.fl32 *::after {animation: none}
+.fl32.fl32 .fl32-embers i, .fl32.fl32 .fl32-licks b {will-change: transform, opacity}
+.fl32.fl32 svg.fl32-t {position: absolute; left: 0; top: 0; z-index: 1; transform-origin: 50% 94%; will-change: transform}
+.fl32.fl32 svg.fl32-t + svg.fl32-t {z-index: 2}
+.fl32.fl32 svg.fl32-t + svg.fl32-t + svg.fl32-t {z-index: 3}
+.fl32.fl32.fl32:not(.h0) svg.fl32-t {animation-name: fl33-o; animation-duration: 1.05s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate}
+.fl32.fl32.fl32:not(.h0) svg.fl32-t + svg.fl32-t {animation-name: fl33-m; animation-duration: 0.78s}
+.fl32.fl32.fl32:not(.h0) svg.fl32-t + svg.fl32-t + svg.fl32-t {animation-name: fl33-i; animation-duration: 0.56s}
+.fl32.fl32.fl32:not(.h0) .fl32-embers i {animation-name: fl32-e; animation-timing-function: ease-out; animation-iteration-count: infinite; animation-fill-mode: both; animation-duration: 1.7s}
+.fl32.fl32.fl32:not(.h0) .fl32-embers i:nth-child(3n+2) {animation-duration: 1.35s; animation-delay: -0.5s}
+.fl32.fl32.fl32:not(.h0) .fl32-embers i:nth-child(3n) {animation-duration: 2.05s; animation-delay: -1.1s}
+.fl32.fl32.fl32:not(.h0) .fl32-licks b {animation-name: fl32-l; animation-timing-function: ease-out; animation-iteration-count: infinite; animation-fill-mode: both; animation-duration: 0.95s}
+.fl32.fl32.fl32:not(.h0) .fl32-licks b:nth-child(2n) {animation-duration: 1.15s; animation-delay: -0.47s}
+.fl32.fl32.fl32:not(.h0) .fl32-licks b:nth-child(3n) {animation-duration: 1.35s; animation-delay: -0.9s}
+@keyframes fl33-o {0% {transform: scale(1, 1) skewX(0deg)} 35% {transform: scale(0.965, 1.06) skewX(2.4deg)} 70% {transform: scale(1.035, 0.97) skewX(-1.8deg)} 100% {transform: scale(0.98, 1.08) skewX(1.4deg)}}
+@keyframes fl33-m {0% {transform: scale(1, 1) skewX(0deg)} 45% {transform: scale(0.95, 1.09) skewX(-3deg)} 100% {transform: scale(1.05, 0.95) skewX(2.6deg)}}
+@keyframes fl33-i {0% {transform: scale(1, 0.93) translateY(0)} 50% {transform: scale(0.92, 1.13) translateY(-0.4px)} 100% {transform: scale(1.06, 1) translateY(0)}}
+.fl32.fl32 {transition: transform 0.25s ease-out}
+.fl32.fl32:hover, .rc31:hover .fl32.fl32, .cs32-streak:hover .fl32.fl32, .ov32-streak:hover .fl32.fl32 {transform: scale(1.12)}
+.prodi-still .fl32.fl32.fl32 svg.fl32-t, .prodi-still .fl32.fl32.fl32 .fl32-embers i, .prodi-still .fl32.fl32.fl32 .fl32-licks b {animation-play-state: paused}
+@media (prefers-reduced-motion: reduce) { .fl32.fl32.fl32 svg.fl32-t, .fl32.fl32.fl32 .fl32-embers i, .fl32.fl32.fl32 .fl32-licks b {animation-name: none} }

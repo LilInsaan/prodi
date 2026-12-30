@@ -1,0 +1,20 @@
+/* Header picture: the choices in Settings, and the button on Home. */
+.zh-choices {display: grid; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 12px 10px}
+.zh-choice {all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0}
+.zh-art {display: grid; place-items: center; height: 64px; border-radius: 10px; overflow: hidden; background: var(--sx-segment); color: var(--sx-ink); box-shadow: 0 0 0 1px var(--sx-line)}
+.zh-art img {width: 100%; height: 100%; object-fit: cover; display: block}
+.zh-choice:hover .zh-art {box-shadow: 0 0 0 1px var(--sx-line2)}
+.zh-choice.on .zh-art {box-shadow: 0 0 0 2px var(--sx-ink)}
+.zh-choice:focus-visible .zh-art {outline: 2px solid var(--sx-ink); outline-offset: 3px}
+.zh-mine {position: relative; display: grid; min-width: 0}
+.zh-remove {all: unset; box-sizing: border-box; position: absolute; top: 5px; inset-inline-end: 5px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(0, 0, 0, 0.6)}
+.zh-remove:hover {background: #000}
+.zh-remove:focus-visible {outline: 2px solid var(--sx-ink); outline-offset: 2px}
+.zh-name {font-size: 13px; line-height: 18px; font-weight: 500; color: var(--sx-ink)}
+.zh-choice.on .zh-name {font-weight: 650}
+.zh-own {display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 14px}
+.zh-part {font-size: 13.5px; font-weight: 500; color: var(--sx-ink)}
+.zh-open {all: unset; box-sizing: border-box; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; color: #2b2f36; background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8)}
+.zh-open:hover {background: #fff}
+.zh-open:focus-visible {outline: 2px solid var(--look); outline-offset: 2px}
+.theme-dark .zh-open {display: none}

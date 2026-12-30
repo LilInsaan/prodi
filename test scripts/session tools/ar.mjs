@@ -1,0 +1,15 @@
+import { ev, shot, close, sleep, send } from './drive.mjs';
+import { openRecord } from './nav.mjs';
+await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await ev(`(async()=>{const d=await window.prodiBridge.load();const doc=d.document||d;doc.settings.language='ar';await window.prodiBridge.save(doc)})()`);
+await send('Page.reload'); await sleep(6000);
+await ev(`[...document.querySelectorAll('.rail-item')].find(b=>/إدارة العملاء/.test(b.getAttribute('aria-label')||''))?.click()`); await sleep(1200);
+await ev(`[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='نظرة عامة')?.click()`); await sleep(1000);
+await shot('ar-ov.png');
+console.log(await openRecord('companies','Harbour Roasters')); await sleep(1200); await shot('ar-rec.png');
+await ev(`document.querySelectorAll('.crm-pf-tab')[1]?.click()`); await sleep(600); await shot('ar-det.png');
+await ev(`document.querySelectorAll('.crm-pf-tab')[0]?.click()`); await sleep(300);
+await ev(`document.querySelector('.crm-pf-spark')?.click()`); await sleep(1000); await shot('ar-spark.png');
+console.log(await ev(`getComputedStyle(document.querySelector('.crm-pf-name')).fontFamily.slice(0,80) + ' | accent ' + getComputedStyle(document.body).getPropertyValue('--accent')`));
+console.log(await ev(`document.fonts.check('16px "Prodi Arabic"', 'مرحبا')`));
+close();

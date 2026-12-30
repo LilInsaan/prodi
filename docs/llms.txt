@@ -17,10 +17,10 @@
 
 ## Links
 
-- [Website and downloads](https://adamalmajd.github.io/prodi/)
-- [Source code and documentation](https://github.com/AdamAlMajd/prodi)
-- [Latest release](https://github.com/AdamAlMajd/prodi/releases/latest)
-- [Team server setup](https://github.com/AdamAlMajd/prodi/blob/main/multiuser/deploy/DEPLOY.md)
+- [Website and downloads](https://lilinsaan.github.io/prodi/)
+- [Source code and documentation](https://github.com/LilInsaan/prodi)
+- [Latest release](https://github.com/LilInsaan/prodi/releases/latest)
+- [Team server setup](https://github.com/LilInsaan/prodi/blob/main/multiuser/deploy/DEPLOY.md)
 - [Author](https://www.linkedin.com/in/adamsliprofile/)
-- [Questions and answers](https://adamalmajd.github.io/prodi/#faq)
-- [Clipshelf](https://adamalmajd.github.io/clipshelf/): a free, open-source clipboard manager by the same author
+- [Questions and answers](https://lilinsaan.github.io/prodi/#faq)
+- [Clipshelf](https://lilinsaan.github.io/clipshelf/): a free, open-source clipboard manager by the same author

@@ -1,14 +1,14 @@
-<p align="center"><a href="https://adamalmajd.github.io/prodi/"><img src="docs/cover.jpg" alt="Prodi, a free and open-source task workspace, showing today's tasks" width="100%"></a></p>
+<p align="center"><a href="https://lilinsaan.github.io/prodi/"><img src="docs/cover.jpg" alt="Prodi, a free and open-source task workspace, showing today's tasks" width="100%"></a></p>
 
 # Prodi: a free, open-source task manager for Mac, Windows and Linux
 
-[![Latest release](https://img.shields.io/github/v/release/AdamAlMajd/prodi?label=release&color=2f7cf6)](https://github.com/AdamAlMajd/prodi/releases/latest) [![CI](https://github.com/AdamAlMajd/prodi/actions/workflows/ci.yml/badge.svg)](https://github.com/AdamAlMajd/prodi/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/github/license/AdamAlMajd/prodi)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/LilInsaan/prodi?label=release&color=2f7cf6)](https://github.com/LilInsaan/prodi/releases/latest) [![CI](https://github.com/LilInsaan/prodi/actions/workflows/ci.yml/badge.svg)](https://github.com/LilInsaan/prodi/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/github/license/LilInsaan/prodi)](LICENSE)
 
 Prodi is a local-first workspace that keeps your tasks, notes and focus time together. No account, and your data stays on your computer.
 
 I am a ClickUp power user who got fed up with its limitations, so I built the workspace I wanted.
 
-**[Website](https://adamalmajd.github.io/prodi/)** · **[Download](https://github.com/AdamAlMajd/prodi/releases/latest)** · Made with ❤️ by [Adam AlMajd](https://www.linkedin.com/in/adamsliprofile/) · Part of [Lil Insaan Initiative](https://adamalmajd.github.io/)
+**[Website](https://lilinsaan.github.io/prodi/)** · **[Download](https://github.com/LilInsaan/prodi/releases/latest)** · Made with ❤️ by [Adam AlMajd](https://www.linkedin.com/in/adamsliprofile/) · Part of [Lil Insaan Initiative](https://lilinsaan.github.io/)
 
 ## What is inside
 
@@ -34,7 +34,7 @@ Screenshots use sample data.
 
 ## Download
 
-From the [latest release](https://github.com/AdamAlMajd/prodi/releases/latest):
+From the [latest release](https://github.com/LilInsaan/prodi/releases/latest):
 
 | System | File |
 | --- | --- |
@@ -94,7 +94,7 @@ Windows and Linux packages: `cd source/desktop && npm ci && npm run dist`. They 
 
 **Is it free?** Yes, under the MIT licence. The AI assistant is optional and uses your own key, which your AI provider may charge for.
 
-**Are the Windows and Linux versions ready?** They are early and have not been tested on real computers yet. Please [report what you find](https://github.com/AdamAlMajd/prodi/issues).
+**Are the Windows and Linux versions ready?** They are early and have not been tested on real computers yet. Please [report what you find](https://github.com/LilInsaan/prodi/issues).
 
 **Does it run on Intel Macs?** No, it needs Apple silicon and macOS 13 or newer.
 
@@ -104,7 +104,7 @@ Read `CONTRIBUTING.md`. To report a security problem, read `SECURITY.md`. Please
 
 ## Also by me
 
-[Clipshelf](https://github.com/AdamAlMajd/clipshelf): a free, open-source clipboard history for Mac, Windows and Linux.
+[Clipshelf](https://github.com/LilInsaan/clipshelf): a free, open-source clipboard history for Mac, Windows and Linux.
 
 ## Licence
 

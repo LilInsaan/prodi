@@ -8,7 +8,7 @@ Prodi is a local-first workspace that keeps your tasks, notes and focus time tog
 
 I am a ClickUp power user who got fed up with its limitations, so I built the workspace I wanted.
 
-**[Website](https://adamalmajd.github.io/prodi/)** · **[Download](https://github.com/AdamAlMajd/prodi/releases/latest)** · Made with ❤️ by [Adam AlMajd](https://www.linkedin.com/in/adamsliprofile/) · Part of Lil Insaan Initiative
+**[Website](https://adamalmajd.github.io/prodi/)** · **[Download](https://github.com/AdamAlMajd/prodi/releases/latest)** · Made with ❤️ by [Adam AlMajd](https://www.linkedin.com/in/adamsliprofile/) · Part of [Lil Insaan Initiative](https://adamalmajd.github.io/)
 
 ## What is inside
 

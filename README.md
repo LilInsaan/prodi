@@ -102,6 +102,10 @@ Windows and Linux packages: `cd source/desktop && npm ci && npm run dist`. They 
 
 Read `CONTRIBUTING.md`. To report a security problem, read `SECURITY.md`. Please do not open a public issue for it.
 
+## Also by me
+
+[Clipshelf](https://github.com/AdamAlMajd/clipshelf): a free, open-source clipboard history for Mac, Windows and Linux.
+
 ## Licence
 
 MIT, see `LICENSE`. Fonts, pictures, sounds and libraries keep their own licences: see `NOTICE.md` and `THIRD-PARTY-NOTICES.md`.

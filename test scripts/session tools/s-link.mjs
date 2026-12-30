@@ -15,7 +15,7 @@ console.log('open task', await click(`[...document.querySelectorAll('.task-row, 
 await sleep(700); await shot(out+'link-2.png');
 console.log('panel row', await ev(`document.querySelector('.tp7-row[data-row=crm]')?.textContent`));
 // unlink
-console.log('unlink', await click(`[...document.querySelectorAll('.tp7-row[data-row=crm] .sc-small')].find(e=>/Unlink/.test(e.textContent))`));
+console.log('unlink', await click(`document.querySelector('.tp7-row[data-row=crm] .sc-unlink')`));
 console.log('after unlink', await ev(`document.querySelector('.tp7-row[data-row=crm]')?.textContent`));
 // link again via search
 console.log('open picker', await click(`document.querySelector('.tp7-row[data-row=crm] .sc-add')`));

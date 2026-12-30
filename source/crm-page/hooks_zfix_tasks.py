@@ -87,4 +87,9 @@ def apply(s, hook_fn):
     # ---- A reminder for just after midnight is due the evening before.
     hook('if(h.date===a&&h.time){const g=sh(h.time)-i.reminderLead,', 'if(h.date&&h.time&&(h.date===a||h.date===Be(a,1))){const g=sh(h.time)-i.reminderLead+(h.date===a?0:1440),', 'reminder before midnight')
     hook('if(h.deadline===a&&h.deadlineTime){const g=sh(h.deadlineTime)-30,', 'if(h.deadline&&h.deadlineTime&&(h.deadline===a||h.deadline===Be(a,1))){const g=sh(h.deadlineTime)-30+(h.deadline===a?0:1440),', 'deadline before midnight')
+
+    # A task opens over any page: from the CRM, Statistics and the scratchbook too, not only from a task list.
+    hook('r&&!d?p.jsxs(p.Fragment,{children:[g?null:p.jsx(u0,{panel:"detailWidth"',
+         'r?p.jsxs(p.Fragment,{children:[g?null:p.jsx(u0,{panel:"detailWidth"', 'task opens on every page')
+    hook('b&&!(r&&!d&&g&&n<980)', 'b&&!(r&&g&&n<980)', 'task on every page, narrow window')
     return s
